@@ -57,6 +57,6 @@ class HomeFragment : ToolbarFragment(R.layout.layout_home) {
         val connected = state.connected
         status.text = if (connected) "已连接" else if (state.started) "正在连接" else "未连接"
         statusDetail.text = if (connected) "流量正在通过所选节点转发" else "连接后流量将通过所选节点转发"
-        connectButton.text = if (state.canStop) "断开连接" else "连接 VPN"
+        connectButton.text = if (state.canStop) "断开" else "连接"
     }
 }
