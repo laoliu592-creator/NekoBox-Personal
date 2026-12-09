@@ -5,7 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="?attr/actionBarSize"
     android:background="?attr/colorPrimary"
-    android:elevation="0dp"\n    app:liftOnScroll="true">
+    android:elevation="0dp"
+    app:liftOnScroll="true">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
@@ -15,5 +16,7 @@
         android:theme="?actionBarTheme"
         android:touchscreenBlocksFocus="false"
         app:popupTheme="@style/ThemeOverlay.AppCompat.DayNight"
-        app:title="@string/app_name"\n        app:titleCentered="false"\n        app:contentInsetStartWithNavigation="20dp" />
+        app:title="@string/app_name"
+        app:titleCentered="false"
+        app:contentInsetStartWithNavigation="20dp" />
 </com.google.android.material.appbar.AppBarLayout>
