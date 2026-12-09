@@ -20,7 +20,7 @@ class HomeFragment : ToolbarFragment(R.layout.layout_home) {
         connectButton = view.findViewById(R.id.home_connect)
 
         connectButton.setOnClickListener {
-            (requireActivity() as MainActivity).binding.fab.performClick()
+            (requireActivity() as MainActivity).toggleService()
         }
         view.findViewById<View>(R.id.home_search).setOnClickListener {
             val activity = requireActivity() as MainActivity
