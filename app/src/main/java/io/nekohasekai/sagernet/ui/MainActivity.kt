@@ -55,7 +55,6 @@ class MainActivity : ThemedActivity(),
         super.onCreate(savedInstanceState)
 
         binding = LayoutMainBinding.inflate(layoutInflater)
-        binding.fab.initProgress(binding.fabProgress)
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             displayFragmentWithId(item.itemId)
         }
@@ -71,11 +70,6 @@ class MainActivity : ThemedActivity(),
             }
         }
 
-        binding.fab.setOnClickListener {
-            if (DataStore.serviceState.canStop) SagerNet.stopService() else connect.launch(
-                null
-            )
-        }
         binding.stats.setOnClickListener { if (DataStore.serviceState.connected) binding.stats.testConnection() }
 
         setContentView(binding.root)
@@ -278,11 +272,9 @@ class MainActivity : ThemedActivity(),
     fun displayFragment(fragment: ToolbarFragment) {
         if (fragment is ConfigurationFragment || fragment is HomeFragment) {
             binding.stats.allowShow = true
-            binding.fab.show()
         } else if (!DataStore.showBottomBar) {
             binding.stats.allowShow = false
             binding.stats.performHide()
-            binding.fab.hide()
         }
         supportFragmentManager.beginTransaction()
             .replace(R.id.fragment_holder, fragment)
@@ -305,6 +297,14 @@ class MainActivity : ThemedActivity(),
         return true
     }
 
+    fun toggleService() {
+        if (DataStore.serviceState.canStop) {
+            SagerNet.stopService()
+        } else {
+            connect.launch(null)
+        }
+    }
+
     private fun changeState(
         state: BaseService.State,
         msg: String? = null,
@@ -312,7 +312,6 @@ class MainActivity : ThemedActivity(),
     ) {
         DataStore.serviceState = state
 
-        binding.fab.changeState(state, DataStore.serviceState, animate)
         binding.stats.changeState(state)
         (supportFragmentManager.findFragmentById(R.id.fragment_holder) as? HomeFragment)
             ?.refreshConnectionState()
@@ -321,9 +320,6 @@ class MainActivity : ThemedActivity(),
 
     override fun snackbarInternal(text: CharSequence): Snackbar {
         return Snackbar.make(binding.coordinator, text, Snackbar.LENGTH_LONG).apply {
-            if (binding.fab.isShown) {
-                anchorView = binding.fab
-            }
             // TODO
         }
     }
