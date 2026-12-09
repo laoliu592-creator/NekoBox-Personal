@@ -1,7 +1,9 @@
 name: Preview Build
 on:
+  push:
+    branches:
+      - ui/professional-refresh
   workflow_dispatch:
-    inputs:
 jobs:
   libcore:
     name: Native Build (LibCore)
