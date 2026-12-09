@@ -152,7 +152,7 @@ fun Project.setupApp() {
             applicationId = pkgName
             versionCode = verCode
             versionName = verName
-            buildConfigField("String", "PRE_VERSION_NAME", "\""\"")
+            buildConfigField("String", "PRE_VERSION_NAME", "\"\"")
         }
     }
     setupAppCommon()
@@ -185,7 +185,7 @@ fun Project.setupApp() {
                 buildConfigField(
                     "String",
                     "PRE_VERSION_NAME",
-                    "\""${requireMetadata().getProperty("PRE_VERSION_NAME")}\""
+                    "\"${requireMetadata().getProperty("PRE_VERSION_NAME")}\""
                 )
             }
         }
