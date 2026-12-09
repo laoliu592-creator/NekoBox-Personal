@@ -16,8 +16,6 @@
         android:theme="@style/ThemeOverlay.AppCompat.Light"
         android:touchscreenBlocksFocus="false"
         app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
-        app:title="@string/app_name"
-        app:titleCentered="false"
-        app:titleTextColor="#1C2938"
+        app:title=""
         app:contentInsetStartWithNavigation="20dp" />
 </com.google.android.material.appbar.AppBarLayout>
