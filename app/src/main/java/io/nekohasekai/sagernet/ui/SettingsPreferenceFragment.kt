@@ -2,6 +2,7 @@ package io.nekohasekai.sagernet.ui
 
 import android.content.Intent
 import android.os.Build
+import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.view.inputmethod.EditorInfo
@@ -39,6 +40,7 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
         val verticalPadding = (8 * resources.displayMetrics.density).toInt()
         listView.setPadding(horizontalPadding, verticalPadding, horizontalPadding, verticalPadding)
         listView.clipToPadding = false
+        listView.setBackgroundColor(Color.rgb(244, 246, 248))
 
         if (arguments?.getString(ARG_SCREEN_KEY) != null) {
             requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner) {
