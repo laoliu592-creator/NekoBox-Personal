@@ -3,7 +3,11 @@ on:
   push:
     branches:
       - ui/professional-refresh
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
+    inputs:
 jobs:
   libcore:
     name: Native Build (LibCore)
@@ -26,10 +30,10 @@ jobs:
         if: steps.cache.outputs.cache-hit != 'true'
         uses: actions/setup-go@v5
         with:
-          go-version: 1.24.x
+          go-version: ^1.25
       - name: Native Build
         if: steps.cache.outputs.cache-hit != 'true'
-        run: bash buildScript/lib/core.sh
+        run: ./run lib core
   build:
     name: Build OSS APK
     runs-on: ubuntu-latest
@@ -38,16 +42,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-      - name: Restore preview APK signing key
-        uses: actions/cache@v4
-        with:
-          path: ~/.android/debug.keystore
-          key: sora-preview-signing-v1
       - name: Golang Status
         run: find buildScript libcore/*.sh | xargs cat | sha1sum > golang_status
       - name: Libcore Status
@@ -70,12 +64,11 @@ jobs:
           echo "sdk.dir=${ANDROID_HOME}" > local.properties
           echo "ndk.dir=${ANDROID_HOME}/ndk/25.0.8775105" >> local.properties
           export LOCAL_PROPERTIES="${{ secrets.LOCAL_PROPERTIES }}"
-          bash buildScript/init/action/gradle.sh
-          ./gradlew app:assemblePreviewRelease --stacktrace
-          APK=$(find app/build/outputs/apk -name '*arm64-v8a*.apk' -print -quit)
-          test -n "$APK"
-          "${ANDROID_HOME}/build-tools/35.0.1/apksigner" verify --verbose "$APK"
-          echo "APK=$(dirname "$APK")" >> $GITHUB_ENV
+          ./run init action gradle
+          ./gradlew app:assemblePreviewRelease
+          APK=$(find app/build/outputs/apk -name '*arm64-v8a*.apk')
+          APK=$(dirname $APK)
+          echo "APK=$APK" >> $GITHUB_ENV
       - uses: actions/upload-artifact@v4
         with:
           name: APKs

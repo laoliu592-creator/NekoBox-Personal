@@ -41,6 +41,7 @@ import io.nekohasekai.sagernet.fmt.PluginEntry
 import io.nekohasekai.sagernet.group.GroupInterfaceAdapter
 import io.nekohasekai.sagernet.group.GroupUpdater
 import io.nekohasekai.sagernet.ktx.alert
+import io.nekohasekai.sagernet.ktx.isPlay
 import io.nekohasekai.sagernet.ktx.isPreview
 import io.nekohasekai.sagernet.ktx.launchCustomTab
 import io.nekohasekai.sagernet.ktx.onMainDispatcher
@@ -62,8 +63,16 @@ class MainActivity : ThemedActivity(),
 
         binding = LayoutMainBinding.inflate(layoutInflater)
         binding.fab.initProgress(binding.fabProgress)
-        navigation = binding.navView
-        binding.drawerLayout.removeView(binding.navViewBlack)
+        if (themeResId !in intArrayOf(
+                R.style.Theme_SagerNet_Black
+            )
+        ) {
+            navigation = binding.navView
+            binding.drawerLayout.removeView(binding.navViewBlack)
+        } else {
+            navigation = binding.navViewBlack
+            binding.drawerLayout.removeView(binding.navView)
+        }
         navigation.setNavigationItemSelectedListener(this)
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             displayFragmentWithId(item.itemId)
@@ -97,6 +106,7 @@ class MainActivity : ThemedActivity(),
             onNewIntent(intent)
         }
 
+        refreshNavMenu(DataStore.enableClashAPI)
 
         // sdk 33 notification
         if (Build.VERSION.SDK_INT >= 33) {
@@ -119,6 +129,12 @@ class MainActivity : ThemedActivity(),
         }
     }
 
+    fun refreshNavMenu(clashApi: Boolean) {
+        if (::navigation.isInitialized) {
+            navigation.menu.findItem(R.id.nav_traffic)?.isVisible = clashApi
+            navigation.menu.findItem(R.id.nav_tuiguang)?.isVisible = !isPlay
+        }
+    }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
@@ -301,7 +317,7 @@ class MainActivity : ThemedActivity(),
 
     @SuppressLint("CommitTransaction")
     fun displayFragment(fragment: ToolbarFragment) {
-        if (fragment is ConfigurationFragment) {
+        if (fragment is ConfigurationFragment || fragment is HomeFragment) {
             binding.stats.allowShow = true
             binding.fab.show()
         } else if (!DataStore.showBottomBar) {
@@ -325,14 +341,24 @@ class MainActivity : ThemedActivity(),
             R.id.nav_group -> displayFragment(GroupFragment())
             R.id.nav_route -> displayFragment(RouteFragment())
             R.id.nav_settings -> displayFragment(SettingsFragment())
+            R.id.nav_traffic -> displayFragment(WebviewFragment())
             R.id.nav_tools -> displayFragment(ToolsFragment())
             R.id.nav_logcat -> displayFragment(LogcatFragment())
+            R.id.nav_faq -> {
+                launchCustomTab("https://matsuridayo.github.io/")
+                return false
+            }
+
+            R.id.nav_about -> displayFragment(AboutFragment())
+            R.id.nav_tuiguang -> {
+                launchCustomTab("https://neko-box.pages.dev/喵")
+                return false
+            }
+
             else -> return false
         }
         navigation.menu.findItem(id)?.isChecked = true
-        if (binding.bottomNavigation.menu.findItem(id) != null) {
-            binding.bottomNavigation.menu.findItem(id).isChecked = true
-        }
+        binding.bottomNavigation.menu.findItem(id)?.isChecked = true
         return true
     }
 
@@ -345,6 +371,8 @@ class MainActivity : ThemedActivity(),
 
         binding.fab.changeState(state, DataStore.serviceState, animate)
         binding.stats.changeState(state)
+        (supportFragmentManager.findFragmentById(R.id.fragment_holder) as? HomeFragment)
+            ?.refreshConnectionState()
         if (msg != null) snackbar(getString(R.string.vpn_error, msg)).show()
     }
 

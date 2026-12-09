@@ -1734,6 +1734,12 @@ class ConfigurationFragment @JvmOverloads constructor(
             }
         }
 
+    fun focusSearch() {
+        val searchItem = toolbar.menu.findItem(R.id.action_search) ?: return
+        searchItem.expandActionView()
+        toolbar.findViewById<SearchView>(R.id.action_search)?.requestFocus()
+    }
+
     private fun cancelSearch(searchView: SearchView) {
         searchView.onActionViewCollapsed()
         searchView.clearFocus()
