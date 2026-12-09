@@ -24,14 +24,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="首页"
-                android:textColor="#1C2938"
-                android:textSize="25sp"
-                android:textStyle="bold" />
-
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/home_search"
                 android:layout_width="match_parent"
@@ -116,15 +108,6 @@
                         app:iconTint="#FFFFFF" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="26dp"
-                android:text="快速入口"
-                android:textColor="#1C2938"
-                android:textSize="17sp"
-                android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/home_open_nodes"
