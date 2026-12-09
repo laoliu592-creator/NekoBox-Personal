@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0B1220"
+    android:background="#F4F6F8"
     android:orientation="vertical">
 
     <include layout="@layout/layout_appbar" />
@@ -27,8 +27,8 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="连接中心"
-                android:textColor="#F4F7FC"
+                android:text="首页"
+                android:textColor="#1C2938"
                 android:textSize="25sp"
                 android:textStyle="bold" />
 
@@ -36,9 +36,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="管理连接状态与常用功能"
-                android:textColor="#91A0B7"
-                android:textSize="14sp" />
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/home_search"
@@ -47,10 +44,10 @@
                 android:layout_marginTop="18dp"
                 android:clickable="true"
                 android:focusable="true"
-                app:cardBackgroundColor="#142238"
+                app:cardBackgroundColor="#FFFFFF"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="0dp"
-                app:strokeColor="#263B57"
+                app:strokeColor="#E5EAF0"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -96,8 +93,8 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="VPN 状态"
-                        android:textColor="#A9B9CF"
+                        android:text="连接状态"
+                        android:textColor="#718096"
                         android:textSize="13sp" />
 
                     <TextView
@@ -124,13 +121,13 @@
                         android:layout_width="match_parent"
                         android:layout_height="52dp"
                         android:layout_marginTop="20dp"
-                        android:text="连接 VPN"
+                        android:text="连接"
                         android:textAllCaps="false"
-                        android:textColor="#071522"
+                        android:textColor="#FFFFFF"
                         app:backgroundTint="#71D8E8"
                         app:cornerRadius="16dp"
                         app:icon="@drawable/ic_baseline_vpn_key_24"
-                        app:iconTint="#071522" />
+                        app:iconTint="#FFFFFF" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -153,7 +150,7 @@
                 app:cardBackgroundColor="#142238"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="0dp"
-                app:rippleColor="#334C6B">
+                app:rippleColor="#DCEFEA">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -166,7 +163,7 @@
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:src="@drawable/ic_baseline_vpn_key_24"
-                        app:tint="#71D8E8" />
+                        app:tint="#159B8B" />
 
                     <TextView
                         android:layout_width="0dp"
