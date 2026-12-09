@@ -29,6 +29,11 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
         super.onViewCreated(view, savedInstanceState)
 
         listView.layoutManager = FixedLinearLayoutManager(listView)
+
+        val horizontalPadding = (12 * resources.displayMetrics.density).toInt()
+        val verticalPadding = (8 * resources.displayMetrics.density).toInt()
+        listView.setPadding(horizontalPadding, verticalPadding, horizontalPadding, verticalPadding)
+        listView.clipToPadding = false
     }
 
     private val reloadListener = Preference.OnPreferenceChangeListener { _, _ ->
