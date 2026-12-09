@@ -65,15 +65,18 @@ class MainActivity : ThemedActivity(),
         navigation = binding.navView
         binding.drawerLayout.removeView(binding.navViewBlack)
         navigation.setNavigationItemSelectedListener(this)
+        binding.bottomNavigation.setOnItemSelectedListener { item ->
+            displayFragmentWithId(item.itemId)
+        }
 
         if (savedInstanceState == null) {
-            displayFragmentWithId(R.id.nav_configuration)
+            displayFragmentWithId(R.id.nav_home)
         }
         onBackPressedDispatcher.addCallback {
-            if (supportFragmentManager.findFragmentById(R.id.fragment_holder) is ConfigurationFragment) {
+            if (supportFragmentManager.findFragmentById(R.id.fragment_holder) is HomeFragment) {
                 moveTaskToBack(true)
             } else {
-                displayFragmentWithId(R.id.nav_configuration)
+                displayFragmentWithId(R.id.nav_home)
             }
         }
 
@@ -314,6 +317,7 @@ class MainActivity : ThemedActivity(),
 
     fun displayFragmentWithId(@IdRes id: Int): Boolean {
         when (id) {
+            R.id.nav_home -> displayFragment(HomeFragment())
             R.id.nav_configuration -> {
                 displayFragment(ConfigurationFragment())
             }
@@ -325,7 +329,10 @@ class MainActivity : ThemedActivity(),
             R.id.nav_logcat -> displayFragment(LogcatFragment())
             else -> return false
         }
-        navigation.menu.findItem(id).isChecked = true
+        navigation.menu.findItem(id)?.isChecked = true
+        if (binding.bottomNavigation.menu.findItem(id) != null) {
+            binding.bottomNavigation.menu.findItem(id).isChecked = true
+        }
         return true
     }
 
