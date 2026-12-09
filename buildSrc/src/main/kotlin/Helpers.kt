@@ -30,7 +30,6 @@ fun Project.requireLocalProperties(): Properties {
 
         val base64 = System.getenv("LOCAL_PROPERTIES")
         if (!base64.isNullOrBlank()) {
-
             localProperties.load(Base64.getDecoder().decode(base64).inputStream())
         } else if (project.rootProject.file("local.properties").exists()) {
             localProperties.load(rootProject.file("local.properties").inputStream())
@@ -135,6 +134,10 @@ fun Project.setupAppCommon() {
             if (key != null) {
                 getByName("release").signingConfig = key
                 getByName("debug").signingConfig = key
+            } else {
+                // Preview CI builds must remain installable even when no private release keystore is configured.
+                // The workflow caches ~/.android/debug.keystore so subsequent preview APKs keep the same signer.
+                getByName("release").signingConfig = signingConfigs.getByName("debug")
             }
         }
     }
@@ -149,7 +152,7 @@ fun Project.setupApp() {
             applicationId = pkgName
             versionCode = verCode
             versionName = verName
-            buildConfigField("String", "PRE_VERSION_NAME", "\"\"")
+            buildConfigField("String", "PRE_VERSION_NAME", "\""\"")
         }
     }
     setupAppCommon()
@@ -182,7 +185,7 @@ fun Project.setupApp() {
                 buildConfigField(
                     "String",
                     "PRE_VERSION_NAME",
-                    "\"${requireMetadata().getProperty("PRE_VERSION_NAME")}\""
+                    "\""${requireMetadata().getProperty("PRE_VERSION_NAME")}\""
                 )
             }
         }
