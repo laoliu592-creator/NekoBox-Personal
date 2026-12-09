@@ -14,29 +14,11 @@ class HomeFragment : ToolbarFragment(R.layout.layout_home) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        toolbar.title = getString(R.string.app_name)
-
         status = view.findViewById(R.id.home_status)
         connectButton = view.findViewById(R.id.home_connect)
 
         connectButton.setOnClickListener {
             (requireActivity() as MainActivity).toggleService()
-        }
-        view.findViewById<View>(R.id.home_search).setOnClickListener {
-            val activity = requireActivity() as MainActivity
-            activity.displayFragmentWithId(R.id.nav_configuration)
-            activity.supportFragmentManager.executePendingTransactions()
-            (activity.supportFragmentManager.findFragmentById(R.id.fragment_holder) as? ConfigurationFragment)
-                ?.focusSearch()
-        }
-        view.findViewById<View>(R.id.home_open_nodes).setOnClickListener {
-            (requireActivity() as MainActivity).displayFragmentWithId(R.id.nav_configuration)
-        }
-        view.findViewById<View>(R.id.home_open_groups).setOnClickListener {
-            (requireActivity() as MainActivity).displayFragmentWithId(R.id.nav_group)
-        }
-        view.findViewById<View>(R.id.home_open_routes).setOnClickListener {
-            (requireActivity() as MainActivity).displayFragmentWithId(R.id.nav_route)
         }
         updateConnectionState()
     }
