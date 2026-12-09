@@ -102,15 +102,6 @@
                         android:textSize="27sp"
                         android:textStyle="bold" />
 
-                    <TextView
-                        android:id="@+id/home_status_detail"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="5dp"
-                        android:text="连接后流量将通过所选节点转发"
-                        android:textColor="#718096"
-                        android:textSize="13sp" />
-
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/home_connect"
                         android:layout_width="match_parent"
