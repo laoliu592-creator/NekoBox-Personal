@@ -12,7 +12,7 @@
     android:clickable="true"
     android:focusable="true"
     app:cardCornerRadius="20dp"
-    app:cardElevation="0dp"\n    app:strokeWidth="1dp"
+    app:cardElevation="0dp"\n    app:strokeWidth="1dp"\n    app:strokeColor="?attr/colorControlHighlight"
     app:cardUseCompatPadding="false">
 
     <LinearLayout
@@ -24,7 +24,7 @@
 
         <LinearLayout
             android:id="@+id/selected_view"
-            android:layout_width="3dp"
+            android:layout_width="4dp"
             android:layout_height="match_parent"
             android:background="?selectedColorPrimary"
             android:orientation="horizontal"
@@ -50,9 +50,9 @@
                     android:layout_gravity="center_vertical"
                     android:layout_weight="1"
                     android:gravity="center_vertical"
-                    android:paddingStart="18dp"
-                    android:paddingTop="14dp"
-                    android:paddingBottom="10dp">
+                    android:paddingStart="20dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="12dp">
 
                     <TextView
                         android:id="@+id/profile_name"
