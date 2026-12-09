@@ -4,7 +4,7 @@
     android:id="@+id/appbar"
     android:layout_width="match_parent"
     android:layout_height="?attr/actionBarSize"
-    android:background="?attr/colorPrimary"
+    android:background="#FFFFFF"
     android:elevation="0dp"
     app:liftOnScroll="true">
 
@@ -18,5 +18,6 @@
         app:popupTheme="@style/ThemeOverlay.AppCompat.DayNight"
         app:title="@string/app_name"
         app:titleCentered="false"
+        app:titleTextColor="#1C2938"
         app:contentInsetStartWithNavigation="20dp" />
 </com.google.android.material.appbar.AppBarLayout>
