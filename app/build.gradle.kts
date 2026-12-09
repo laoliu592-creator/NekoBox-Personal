@@ -10,6 +10,11 @@ plugins {
 setupApp()
 
 android {
+    defaultConfig {
+        ndk {
+            abiFilters += "arm64-v8a"
+        }
+    }
     compileOptions {
         isCoreLibraryDesugaringEnabled = true
     }
