@@ -26,6 +26,17 @@ jobs:
           path: |
             app/libs/libcore.aar
           key: ${{ hashFiles('.github/workflows/*', 'golang_status', 'libcore_status') }}
+      - name: Set up Android SDK and NDK
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: android-actions/setup-android@v3
+        with:
+          ndk-version: 25.0.8775105
+      - name: Verify Android NDK
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          test -f "${ANDROID_HOME}/ndk/25.0.8775105/source.properties"
+          echo "ANDROID_NDK_HOME=${ANDROID_HOME}/ndk/25.0.8775105" >> "$GITHUB_ENV"
+          echo "NDK=${ANDROID_HOME}/ndk/25.0.8775105" >> "$GITHUB_ENV"
       - name: Install Golang
         if: steps.cache.outputs.cache-hit != 'true'
         uses: actions/setup-go@v5
