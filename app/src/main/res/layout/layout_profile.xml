@@ -5,11 +5,14 @@
     android:id="@+id/content"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="6dp"
+    android:layout_marginStart="8dp"
+    android:layout_marginTop="6dp"
+    android:layout_marginEnd="8dp"
+    android:layout_marginBottom="6dp"
     android:clickable="true"
     android:focusable="true"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="1dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
     app:cardUseCompatPadding="false">
 
     <LinearLayout
@@ -21,7 +24,7 @@
 
         <LinearLayout
             android:id="@+id/selected_view"
-            android:layout_width="4dp"
+            android:layout_width="3dp"
             android:layout_height="match_parent"
             android:background="?selectedColorPrimary"
             android:orientation="horizontal"
@@ -48,8 +51,8 @@
                     android:layout_weight="1"
                     android:gravity="center_vertical"
                     android:paddingLeft="16dp"
-                    android:paddingTop="12dp"
-                    android:paddingBottom="12dp">
+                    android:paddingTop="14dp"
+                    android:paddingBottom="10dp">
 
                     <TextView
                         android:id="@+id/profile_name"
@@ -150,7 +153,7 @@
                 android:orientation="horizontal"
                 android:paddingStart="16dp"
                 android:paddingEnd="12dp"
-                android:paddingBottom="14dp">
+                android:paddingBottom="12dp">
 
                 <TextView
                     android:id="@+id/profile_type"
