@@ -8,9 +8,12 @@
     android:layout_margin="6dp"
     android:clickable="true"
     android:focusable="true"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="1dp"
-    app:cardUseCompatPadding="false">
+    app:cardBackgroundColor="#FFFFFF"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
+    app:cardUseCompatPadding="false"
+    app:strokeColor="#E5EAF0"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:id="@+id/content_lin"
