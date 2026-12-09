@@ -16,27 +16,29 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Golang Status
-        run: find buildScript libcore/*.sh | xargs cat | sha1sum > golang_status
+        run: find buildScript libcore -type f -name '*.sh' -print0 | sort -z | xargs -0 cat | sha1sum > golang_status
       - name: Libcore Status
-        run: git ls-files libcore | xargs cat | sha1sum > libcore_status
+        run: git ls-files -z libcore | xargs -0 cat | sha1sum > libcore_status
       - name: LibCore Cache
         id: cache
         uses: actions/cache@v4
         with:
           path: |
             app/libs/libcore.aar
-          key: ${{ hashFiles('.github/workflows/*', 'golang_status', 'libcore_status') }}
-      - name: Set up Android SDK and NDK
-        if: steps.cache.outputs.cache-hit != 'true'
-        uses: android-actions/setup-android@v3
-        with:
-          ndk-version: 25.0.8775105
-      - name: Verify Android NDK
+          key: \${{ hashFiles('.github/workflows/*', 'golang_status', 'libcore_status') }}
+      - name: Install Android NDK
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
-          test -f "${ANDROID_HOME}/ndk/25.0.8775105/source.properties"
-          echo "ANDROID_NDK_HOME=${ANDROID_HOME}/ndk/25.0.8775105" >> "$GITHUB_ENV"
-          echo "NDK=${ANDROID_HOME}/ndk/25.0.8775105" >> "$GITHUB_ENV"
+          SDKMANAGER="$(command -v sdkmanager || true)"
+          if [ -z "$SDKMANAGER" ]; then
+            SDKMANAGER="\${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          fi
+          test -x "$SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          "$SDKMANAGER" "ndk;25.0.8775105"
+          test -f "\${ANDROID_HOME}/ndk/25.0.8775105/source.properties"
+          echo "ANDROID_NDK_HOME=\${ANDROID_HOME}/ndk/25.0.8775105" >> "$GITHUB_ENV"
+          echo "NDK=\${ANDROID_HOME}/ndk/25.0.8775105" >> "$GITHUB_ENV"
       - name: Install Golang
         if: steps.cache.outputs.cache-hit != 'true'
         uses: actions/setup-go@v5
@@ -54,15 +56,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Golang Status
-        run: find buildScript libcore/*.sh | xargs cat | sha1sum > golang_status
+        run: find buildScript libcore -type f -name '*.sh' -print0 | sort -z | xargs -0 cat | sha1sum > golang_status
       - name: Libcore Status
-        run: git ls-files libcore | xargs cat | sha1sum > libcore_status
+        run: git ls-files -z libcore | xargs -0 cat | sha1sum > libcore_status
       - name: LibCore Cache
         uses: actions/cache@v4
         with:
           path: |
             app/libs/libcore.aar
-          key: ${{ hashFiles('.github/workflows/*', 'golang_status', 'libcore_status') }}
+          key: \${{ hashFiles('.github/workflows/*', 'golang_status', 'libcore_status') }}
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -72,14 +74,14 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.gradle
-          key: gradle-oss-${{ hashFiles('**/*.gradle.kts') }}
+          key: gradle-oss-\${{ hashFiles('**/*.gradle.kts') }}
       - name: Gradle Build
         env:
           BUILD_PLUGIN: none
         run: |
-          echo "sdk.dir=${ANDROID_HOME}" > local.properties
-          echo "ndk.dir=${ANDROID_HOME}/ndk/25.0.8775105" >> local.properties
-          export LOCAL_PROPERTIES="${{ secrets.LOCAL_PROPERTIES }}"
+          echo "sdk.dir=\${ANDROID_HOME}" > local.properties
+          echo "ndk.dir=\${ANDROID_HOME}/ndk/25.0.8775105" >> local.properties
+          export LOCAL_PROPERTIES="\${{ secrets.LOCAL_PROPERTIES }}"
           ./run init action gradle
           ./gradlew app:assemblePreviewRelease --stacktrace
           APK=$(find app/build/outputs/apk -name '*arm64-v8a*.apk')
@@ -88,4 +90,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: APKs
-          path: ${{ env.APK }}
+          path: \${{ env.APK }}
