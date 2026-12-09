@@ -20,17 +20,13 @@
             android:layout_height="match_parent"
             android:clipChildren="false"
             android:clipToPadding="false"
-            android:paddingStart="10dp"
-            android:paddingTop="14dp"
-            android:paddingEnd="10dp"
+            android:paddingStart="9dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="9dp"
             android:paddingBottom="104dp"
             android:scrollbarSize="0dp"
             app:fastScrollAutoHide="true"
             app:fastScrollThumbColor="?colorPrimary"
-            app:fastScrollThumbInactiveColor="?colorPrimary">
-
-        </com.simplecityapps.recyclerview_fastscroll.views.FastScrollRecyclerView>
-
+            app:fastScrollThumbInactiveColor="?colorPrimary" />
     </LinearLayout>
-
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
