@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="20dp">
+    android:padding="20dp">\n\n    <com.google.android.material.appbar.MaterialToolbar\n        android:id="@+id/toolbar"\n        android:layout_width="match_parent"\n        android:layout_height="?attr/actionBarSize"\n        android:background="?android:attr/colorBackground" />
 
     <TextView
         android:layout_width="match_parent"
