@@ -37,14 +37,14 @@
             <FrameLayout
                 android:layout_width="76dp"
                 android:layout_height="76dp"
-                android:background="#E8F5F3">
+                android:background="@color/shadowsocks_blue_50">
 
                 <ImageView
                     android:layout_width="34dp"
                     android:layout_height="34dp"
                     android:layout_gravity="center"
                     android:src="@drawable/ic_baseline_vpn_key_24"
-                    app:tint="#159B8B" />
+                    app:tint="@color/shadowsocks_blue_500" />
             </FrameLayout>
 
             <TextView
@@ -74,7 +74,7 @@
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
                 android:textSize="16sp"
-                app:backgroundTint="#159B8B"
+                app:backgroundTint="@color/shadowsocks_blue_500"
                 app:cornerRadius="17dp"
                 app:icon="@drawable/ic_baseline_vpn_key_24"
                 app:iconTint="#FFFFFF" />
