@@ -4,7 +4,6 @@
     <PreferenceScreen
         app:key="settings_general"
         app:title="@string/general_settings"
-        app:summary="通用选项与连接行为"
         app:icon="@drawable/ic_action_settings">
         <SwitchPreference
             app:defaultValue="false"
@@ -102,7 +101,6 @@
     <PreferenceScreen
         app:key="settings_route"
         app:title="@string/cag_route"
-        app:summary="代理应用、规则与流量分流"
         app:icon="@drawable/ic_maps_directions">
         <SwitchPreference
             app:icon="@drawable/ic_navigation_apps"
@@ -151,7 +149,6 @@
     <PreferenceScreen
         app:key="settings_dns"
         app:title="@string/cag_dns"
-        app:summary="远程 DNS、直连 DNS 与解析策略"
         app:icon="@drawable/ic_action_dns">
         <EditTextPreference
             app:defaultValue="https://dns.google/dns-query"
