@@ -43,6 +43,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Restore preview APK signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: sora-preview-signing-v1
       - name: Golang Status
         run: find buildScript libcore/*.sh | xargs cat | sha1sum > golang_status
       - name: Libcore Status
@@ -67,9 +72,10 @@ jobs:
           export LOCAL_PROPERTIES="${{ secrets.LOCAL_PROPERTIES }}"
           bash buildScript/init/action/gradle.sh
           ./gradlew app:assemblePreviewRelease --stacktrace
-          APK=$(find app/build/outputs/apk -name '*arm64-v8a*.apk')
-          APK=$(dirname $APK)
-          echo "APK=$APK" >> $GITHUB_ENV
+          APK=$(find app/build/outputs/apk -name '*arm64-v8a*.apk' -print -quit)
+          test -n "$APK"
+          "${ANDROID_HOME}/build-tools/35.0.1/apksigner" verify --verbose "$APK"
+          echo "APK=$(dirname "$APK")" >> $GITHUB_ENV
       - uses: actions/upload-artifact@v4
         with:
           name: APKs
