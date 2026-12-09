@@ -99,3 +99,13 @@ Android GUI:
 Web Dashboard:
 
 - [Yacd-meta](https://github.com/MetaCubeX/Yacd-meta)
+
+## 二次开发状态 / Personal Development Status
+
+- 正式开发仓库：`laoliu592-creator/NekoBox-Personal`。
+- 开发分支：`ui/professional-refresh`；`main` 保持不变。
+- 方案三首轮界面已迁入：深色首页、连接状态卡片、底部五栏导航（首页、节点、分组、路由、设置）。
+- 首页搜索入口已连接节点配置搜索；配置卡片布局已修正为权重布局。
+- 用户提供的启动器原图尚待核验并统一到自适应图标及传统图标资源；未将旧仓库的图标文件覆盖到本仓库。
+- 本分支当前 CI 检查发现 `run` 脚本缺少可执行权限，Native Build 阶段因此失败；APK 构建尚未执行，修复后重新验证。
+- 旧仓库 `NekoBoxForAndroid` 暂作历史参考，不再作为后续开发目标。
