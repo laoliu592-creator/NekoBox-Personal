@@ -146,7 +146,9 @@ class StatsBar @JvmOverloads constructor(
                 Logs.w(e.toString())
                 onMainDispatcher {
                     isEnabled = true
-                    setStatus(app.getText(R.string.connection_test_testing))
+                    setStatus(
+                        app.getString(R.string.connection_test_error, e.readableMessage)
+                    )
 
                     activity.snackbar(
                         app.getString(
