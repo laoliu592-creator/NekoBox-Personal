@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
-    <PreferenceCategory app:title="@string/general_settings">
+    <PreferenceScreen
+        app:key="settings_general"
+        app:title="@string/general_settings"
+        app:summary="通用选项与连接行为"
+        app:icon="@drawable/ic_action_settings">
         <SwitchPreference
             app:defaultValue="false"
             app:icon="@drawable/ic_communication_phonelink_ring"
@@ -93,9 +97,13 @@
             app:key="globalCustomConfig"
             app:title="@string/custom_config"
             app:useSimpleSummaryProvider="true" />
-    </PreferenceCategory>
+    </PreferenceScreen>
 
-    <PreferenceCategory app:title="@string/cag_route">
+    <PreferenceScreen
+        app:key="settings_route"
+        app:title="@string/cag_route"
+        app:summary="代理应用、规则与流量分流"
+        app:icon="@drawable/ic_maps_directions">
         <SwitchPreference
             app:icon="@drawable/ic_navigation_apps"
             app:key="proxyApps"
@@ -138,9 +146,13 @@
             app:key="rulesProvider"
             app:title="@string/route_rules_provider"
             app:useSimpleSummaryProvider="true" />
-    </PreferenceCategory>
+    </PreferenceScreen>
 
-    <PreferenceCategory app:title="@string/cag_dns">
+    <PreferenceScreen
+        app:key="settings_dns"
+        app:title="@string/cag_dns"
+        app:summary="远程 DNS、直连 DNS 与解析策略"
+        app:icon="@drawable/ic_action_dns">
         <EditTextPreference
             app:defaultValue="https://dns.google/dns-query"
             app:icon="@drawable/ic_action_dns"
@@ -189,9 +201,13 @@
             app:key="enableFakeDns"
             app:summary="@string/fakedns_message"
             app:title="@string/enable_fakedns" />
-    </PreferenceCategory>
+    </PreferenceScreen>
 
-    <PreferenceCategory app:title="@string/inbound_settings">
+    <PreferenceScreen
+        app:key="settings_inbound"
+        app:title="@string/inbound_settings"
+        app:summary="本地代理端口与访问控制"
+        app:icon="@drawable/ic_baseline_http_24">
         <EditTextPreference
             app:icon="@drawable/ic_maps_directions_boat"
             app:key="mixedPort"
@@ -208,9 +224,13 @@
             app:key="allowAccess"
             app:summary="@string/allow_access_sum"
             app:title="@string/allow_access" />
-    </PreferenceCategory>
+    </PreferenceScreen>
 
-    <PreferenceCategory app:title="@string/cag_misc">
+    <PreferenceScreen
+        app:key="settings_advanced"
+        app:title="@string/cag_misc"
+        app:summary="连接测试、安全与高级选项"
+        app:icon="@drawable/baseline_construction_24">
         <moe.matsuri.nb4a.ui.UrlTestPreference
             app:defaultValue="http://cp.cloudflare.com/"
             app:icon="@drawable/ic_baseline_cast_connected_24"
@@ -249,5 +269,5 @@
             app:icon="@drawable/baseline_keyboard_tab_24"
             app:key="showBottomBar"
             app:title="@string/show_bottom_bar" />
-    </PreferenceCategory>
+    </PreferenceScreen>
 </PreferenceScreen>
