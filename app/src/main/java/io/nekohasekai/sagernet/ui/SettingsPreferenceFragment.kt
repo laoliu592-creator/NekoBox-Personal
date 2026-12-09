@@ -56,6 +56,15 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
         preferenceManager.preferenceDataStore = DataStore.configurationStore
         DataStore.initGlobal()
         addPreferencesFromResource(R.xml.global_preferences)
+        preferenceManager.setOnNavigateToScreenListener { preferenceScreen ->
+            val screenKey = preferenceScreen.key ?: return@setOnNavigateToScreenListener
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.settings, SettingsPreferenceFragment().apply {
+                    arguments = Bundle().apply { putString(ARG_SCREEN_KEY, screenKey) }
+                })
+                .addToBackStack(screenKey)
+                .commit()
+        }
 
         val nightTheme = findPreference<SimpleMenuPreference>(Key.NIGHT_THEME)!!
         nightTheme.setOnPreferenceChangeListener { _, newTheme ->
@@ -168,16 +177,6 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
         arguments?.getString(ARG_SCREEN_KEY)?.let { screenKey ->
             setPreferenceScreen(findPreference<PreferenceScreen>(screenKey)!!)
         }
-    }
-
-    override fun onNavigateToScreen(preferenceScreen: PreferenceScreen) {
-        val screenKey = preferenceScreen.key ?: return
-        parentFragmentManager.beginTransaction()
-            .replace(R.id.settings, SettingsPreferenceFragment().apply {
-                arguments = Bundle().apply { putString(ARG_SCREEN_KEY, screenKey) }
-            })
-            .addToBackStack(screenKey)
-            .commit()
     }
 
     override fun onResume() {
