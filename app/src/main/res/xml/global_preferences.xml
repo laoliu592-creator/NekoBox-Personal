@@ -151,7 +151,7 @@
             app:defaultValue="auto"
             app:entries="@array/dns_network_select"
             app:entryValues="@array/dns_network_select"
-            app:icon="@drawable/ic_baseline_public_24"
+            app:icon="@drawable/baseline_public_24"
             app:key="domain_strategy_for_remote"
             app:title="@string/domain_strategy_for_remote"
             app:useSimpleSummaryProvider="true" />
@@ -165,7 +165,7 @@
             app:defaultValue="auto"
             app:entries="@array/dns_network_select"
             app:entryValues="@array/dns_network_select"
-            app:icon="@drawable/ic_baseline_public_24"
+            app:icon="@drawable/baseline_public_24"
             app:key="domain_strategy_for_direct"
             app:title="@string/domain_strategy_for_direct"
             app:useSimpleSummaryProvider="true" />
@@ -173,7 +173,7 @@
             app:defaultValue="auto"
             app:entries="@array/dns_network_select"
             app:entryValues="@array/dns_network_select"
-            app:icon="@drawable/ic_baseline_public_24"
+            app:icon="@drawable/baseline_public_24"
             app:key="domain_strategy_for_server"
             app:title="@string/domain_strategy_for_server"
             app:useSimpleSummaryProvider="true" />
