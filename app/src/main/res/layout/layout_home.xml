@@ -8,14 +8,18 @@
 
     <include layout="@layout/layout_appbar" />
 
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
-        android:layout_marginTop="28dp"
         android:layout_marginEnd="20dp"
         app:cardBackgroundColor="#FFFFFF"
-        app:cardCornerRadius="22dp"
+        app:cardCornerRadius="26dp"
         app:cardElevation="0dp"
         app:strokeColor="#E5EAF0"
         app:strokeWidth="1dp">
@@ -23,38 +27,63 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingStart="24dp"
+            android:paddingTop="34dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="28dp">
+
+            <FrameLayout
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:background="#E8F5F3">
+
+                <ImageView
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_baseline_vpn_key_24"
+                    app:tint="#159B8B" />
+            </FrameLayout>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
                 android:text="连接状态"
                 android:textColor="#718096"
-                android:textSize="13sp" />
+                android:textSize="14sp" />
 
             <TextView
                 android:id="@+id/home_status"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:text="未连接"
                 android:textColor="#1C2938"
-                android:textSize="27sp"
+                android:textSize="28sp"
                 android:textStyle="bold" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/home_connect"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="20dp"
+                android:layout_height="54dp"
+                android:layout_marginTop="28dp"
                 android:text="连接"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
+                android:textSize="16sp"
                 app:backgroundTint="#159B8B"
-                app:cornerRadius="16dp"
+                app:cornerRadius="17dp"
                 app:icon="@drawable/ic_baseline_vpn_key_24"
                 app:iconTint="#FFFFFF" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.25" />
+
 </LinearLayout>
