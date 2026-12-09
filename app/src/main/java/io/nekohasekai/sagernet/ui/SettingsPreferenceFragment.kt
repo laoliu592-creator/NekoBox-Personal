@@ -8,6 +8,7 @@ import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import androidx.core.app.ActivityCompat
 import androidx.preference.*
+import androidx.activity.addCallback
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import io.nekohasekai.sagernet.Key
 import io.nekohasekai.sagernet.R
@@ -19,6 +20,10 @@ import io.nekohasekai.sagernet.utils.Theme
 import moe.matsuri.nb4a.ui.*
 
 class SettingsPreferenceFragment : PreferenceFragmentCompat() {
+
+    companion object {
+        private const val ARG_SCREEN_KEY = "settings_screen_key"
+    }
 
     private lateinit var isProxyApps: SwitchPreference
 
@@ -34,6 +39,12 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
         val verticalPadding = (8 * resources.displayMetrics.density).toInt()
         listView.setPadding(horizontalPadding, verticalPadding, horizontalPadding, verticalPadding)
         listView.clipToPadding = false
+
+        if (arguments?.getString(ARG_SCREEN_KEY) != null) {
+            requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner) {
+                parentFragmentManager.popBackStack()
+            }
+        }
     }
 
     private val reloadListener = Preference.OnPreferenceChangeListener { _, _ ->
@@ -153,6 +164,20 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
         tunImplementation.onPreferenceChangeListener = reloadListener
         acquireWakeLock.onPreferenceChangeListener = reloadListener
         globalCustomConfig.onPreferenceChangeListener = reloadListener
+
+        arguments?.getString(ARG_SCREEN_KEY)?.let { screenKey ->
+            setPreferenceScreen(findPreference<PreferenceScreen>(screenKey)!!)
+        }
+    }
+
+    override fun onNavigateToScreen(preferenceScreen: PreferenceScreen) {
+        val screenKey = preferenceScreen.key ?: return
+        parentFragmentManager.beginTransaction()
+            .replace(R.id.settings, SettingsPreferenceFragment().apply {
+                arguments = Bundle().apply { putString(ARG_SCREEN_KEY, screenKey) }
+            })
+            .addToBackStack(screenKey)
+            .commit()
     }
 
     override fun onResume() {
