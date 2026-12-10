@@ -1420,7 +1420,8 @@ class ConfigurationFragment @JvmOverloads constructor(
 
             override suspend fun groupUpdated(groupId: Long) {
                 if (groupId != proxyGroup.id) return
-                proxyGroup = SagerDatabase.groupDao.getById(groupId)!!
+                val updatedGroup = SagerDatabase.groupDao.getById(groupId) ?: return
+                proxyGroup = updatedGroup
                 reloadProfiles()
             }
 
