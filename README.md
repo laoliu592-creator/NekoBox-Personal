@@ -109,7 +109,7 @@ Web Dashboard:
 - 分组页、路由页沿用统一页面背景；本轮整理了两页布局 XML 的缩进与结构，没有改动其数据或路由业务逻辑。
 - 核心代理、VPN、配置与连接逻辑以保留为原则；界面调整不代表底层 VPN 能力已移除。
 - 启动器已接入用户提供的原始 JPG（`app/src/main/res/drawable/ic_launcher_original.jpg`）；自适应图标与旧版图标资源均引用同一原图，未重绘、改色或重新压缩源文件。Android 启动器实际显示效果及安全区仍待 CI APK 和 Android 10 真机验收。
-- 最近一次已验证构建：提交 `5ce4d7c`（2026-12-10），Preview Build #249 第 2 次尝试全部成功；Gradle APK 构建成功（`BUILD SUCCESSFUL in 3m 8s`），Native Build（LibCore）实际执行成功，APK artifact 上传成功。
-- 本次 Actions artifact：`APKs`，大小约 13.19 MB，SHA-256：`be1cb98410ff96be5dfa738a677c9dd0eb6eac6445093bce35865e81669366e8`。Artifact 暂定保留至 2027-03-10。CI 成功不等于 Android 10 / Xiaomi MIX 2S 真机验收。
+- 最近一次已验证构建：提交 `ca08a316`（2026-12-10），Preview Build #255 的 Native Build（LibCore）与 APK Build 均成功；Gradle 构建 `BUILD SUCCESSFUL in 2m 55s`，APK artifact 上传成功。
+- 最新 Actions artifact：`APKs`，共 4 个文件，大小 13,188,769 bytes（约 13.19 MB），SHA-256：`51250c6cc60cbe678f9fc044d7d90a0fc95f6c29f18cd35ab6ab21771aef43a5`，Artifact ID：`16405349105`，暂定保留至 2027-03-10。下载入口：[Preview Build #255 APKs](https://github.com/laoliu592-creator/NekoBox-Personal/actions/runs/48545877336/artifacts/16405349105)。CI 成功不等于 Android 10 / Xiaomi MIX 2S 真机验收。
 - 本次构建仍有 Kotlin/Java 弃用 API、协程 opt-in、unchecked 操作等编译警告；后续按具体调用逐项评估，不使用全局屏蔽。
 - 后续待办：检查新图标构建与系统遮罩效果；继续完成分组、路由、设置页细节；清理 Lint/编译警告并评估构建耗时；最终安装到 Android 10 真机验证。
