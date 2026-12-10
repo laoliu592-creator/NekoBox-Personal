@@ -5,14 +5,17 @@
     android:id="@+id/content"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="6dp"
+    android:layout_marginStart="5dp"
+    android:layout_marginTop="5dp"
+    android:layout_marginEnd="5dp"
+    android:layout_marginBottom="7dp"
     android:clickable="true"
     android:focusable="true"
-    app:cardBackgroundColor="#FFFFFF"
-    app:cardCornerRadius="16dp"
+    app:cardBackgroundColor="@color/sora_surface"
+    app:cardCornerRadius="18dp"
     app:cardElevation="0dp"
     app:cardUseCompatPadding="false"
-    app:strokeColor="#E5EAF0"
+    app:strokeColor="@color/sora_outline"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -26,7 +29,7 @@
             android:id="@+id/selected_view"
             android:layout_width="4dp"
             android:layout_height="match_parent"
-            android:background="?selectedColorPrimary"
+            android:background="@color/shadowsocks_blue_500"
             android:orientation="horizontal"
             android:visibility="invisible"
             tools:visibility="visible" />
