@@ -1,12 +1,10 @@
 package io.nekohasekai.sagernet.ui
 
-import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
 import android.widget.TextView
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.app.ActivityCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -20,7 +18,6 @@ abstract class ThemedActivity : AppCompatActivity {
     constructor(contentLayoutId: Int) : super(contentLayoutId)
 
     var themeResId = 0
-    var uiMode = 0
     open val isDialog = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,11 +26,7 @@ abstract class ThemedActivity : AppCompatActivity {
         } else {
             Theme.applyDialog(this)
         }
-        Theme.applyNightTheme()
-
         super.onCreate(savedInstanceState)
-
-        uiMode = resources.configuration.uiMode
 
         if (Build.VERSION.SDK_INT >= 35) {
             ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content)) { _, insets ->
@@ -54,15 +47,6 @@ abstract class ThemedActivity : AppCompatActivity {
         super.setTheme(resId)
 
         themeResId = resId
-    }
-
-    override fun onConfigurationChanged(newConfig: Configuration) {
-        super.onConfigurationChanged(newConfig)
-
-        if (newConfig.uiMode != uiMode) {
-            uiMode = newConfig.uiMode
-            ActivityCompat.recreate(this)
-        }
     }
 
     fun snackbar(@StringRes resId: Int): Snackbar = snackbar("").setText(resId)
