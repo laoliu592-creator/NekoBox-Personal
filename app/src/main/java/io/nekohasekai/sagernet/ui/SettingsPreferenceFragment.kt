@@ -2,12 +2,12 @@ package io.nekohasekai.sagernet.ui
 
 import android.content.Intent
 import android.os.Build
-import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.preference.*
 import androidx.activity.addCallback
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -40,7 +40,7 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
         val verticalPadding = (8 * resources.displayMetrics.density).toInt()
         listView.setPadding(horizontalPadding, verticalPadding, horizontalPadding, verticalPadding)
         listView.clipToPadding = false
-        listView.setBackgroundColor(Color.rgb(244, 246, 248))
+        listView.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.sora_page_background))
 
         if (arguments?.getString(ARG_SCREEN_KEY) != null) {
             requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner) {
