@@ -303,13 +303,13 @@
     <color name="color_ng_black_accent">#9E9E9E</color>
     <color name="color_ng_black_primary">#2B2B2B</color>
 
-    <color name="preference_simple_menu_background">#FAFAFA</color>
+    <color name="preference_simple_menu_background">#526984</color>
 
 
     <!-- Shared light UI surfaces -->
-    <color name="sora_page_background">#F1F3F6</color>
-    <color name="sora_surface">#FFFFFF</color>
-    <color name="sora_outline">#E2E7ED</color>
+    <color name="sora_page_background">#526984</color>
+    <color name="sora_surface">#526984</color>
+    <color name="sora_outline">#526984</color>
     <color name="sora_text_primary">#263445</color>
     <color name="sora_text_secondary">#718096</color>
 </resources>
