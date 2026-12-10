@@ -37,7 +37,7 @@
             <FrameLayout
                 android:layout_width="76dp"
                 android:layout_height="76dp"
-                android:background="@color/shadowsocks_blue_50">
+                android:background="@color/sora_page_background">
 
                 <ImageView
                     android:layout_width="34dp"
@@ -61,7 +61,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="未连接"
-                android:textColor="#1C2938"
+                android:textColor="@color/sora_text_primary"
                 android:textSize="28sp"
                 android:textStyle="bold" />
 
