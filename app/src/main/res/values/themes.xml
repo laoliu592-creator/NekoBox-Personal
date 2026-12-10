@@ -9,11 +9,11 @@
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
         <item name="colorPrimary">@color/shadowsocks_blue_700</item>
-        <item name="colorPrimaryDark">#526984</item>
+        <item name="colorPrimaryDark">@color/shadowsocks_blue_900</item>
         <item name="colorAccent">#526984</item>
 
-        <item name="colorMaterial100">#526984</item>
-        <item name="colorMaterial300">#526984</item>
+        <item name="colorMaterial100">#E8EDF2</item>
+        <item name="colorMaterial300">#C7D2DE</item>
 
         <item name="accentOrTextSecondary">?colorAccent</item>
         <item name="accentOrTextPrimary">?colorAccent</item>
@@ -60,11 +60,11 @@
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
         <item name="colorPrimary">@color/shadowsocks_blue_700</item>
-        <item name="colorPrimaryDark">#526984</item>
+        <item name="colorPrimaryDark">@color/shadowsocks_blue_900</item>
         <item name="colorAccent">#526984</item>
 
-        <item name="colorMaterial100">#526984</item>
-        <item name="colorMaterial300">#526984</item>
+        <item name="colorMaterial100">#E8EDF2</item>
+        <item name="colorMaterial300">#C7D2DE</item>
 
         <item name="accentOrTextSecondary">?colorAccent</item>
         <item name="accentOrTextPrimary">?colorAccent</item>
