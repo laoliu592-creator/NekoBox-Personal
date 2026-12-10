@@ -3,6 +3,7 @@ import com.android.build.gradle.AbstractAppExtension
 import com.android.build.gradle.internal.api.BaseVariantOutputImpl
 import org.gradle.api.JavaVersion
 import org.gradle.api.Project
+import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.getByName
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
@@ -55,7 +56,7 @@ fun Project.setupCommon() {
             sourceCompatibility = JavaVersion.VERSION_1_8
             targetCompatibility = JavaVersion.VERSION_1_8
         }
-        extensions.configure<KotlinAndroidProjectExtension>("kotlin") {
+        this@setupCommon.extensions.configure<KotlinAndroidProjectExtension>("kotlin") {
             compilerOptions {
                 jvmTarget.set(JvmTarget.JVM_1_8)
             }
