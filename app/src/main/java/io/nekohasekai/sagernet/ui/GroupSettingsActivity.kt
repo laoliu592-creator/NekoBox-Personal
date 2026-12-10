@@ -138,8 +138,13 @@ class GroupSettingsActivity(
         }
         updateGroupType()
         groupType.setOnPreferenceChangeListener { _, newValue ->
-            updateGroupType((newValue as String).toInt())
-            true
+            val selectedType = newValue.toString().toIntOrNull()
+            if (selectedType == GroupType.BASIC || selectedType == GroupType.SUBSCRIPTION) {
+                updateGroupType(selectedType)
+                true
+            } else {
+                false
+            }
         }
 
         val subscriptionAutoUpdate =
