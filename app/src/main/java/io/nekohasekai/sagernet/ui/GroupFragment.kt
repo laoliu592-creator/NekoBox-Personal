@@ -166,7 +166,12 @@ class GroupFragment : ToolbarFragment(R.layout.layout_group),
 
         suspend fun reload() {
             val groups = SagerDatabase.groupDao.allGroups().toMutableList()
-            if (groups.size > 1 && SagerDatabase.proxyDao.countByGroup(groups.find { it.ungrouped }!!.id) == 0L) groups.removeAll { it.ungrouped }
+            val ungroupedGroup = groups.firstOrNull { it.ungrouped }
+            if (groups.size > 1 && ungroupedGroup != null &&
+                SagerDatabase.proxyDao.countByGroup(ungroupedGroup.id) == 0L
+            ) {
+                groups.removeAll { it.ungrouped }
+            }
             groupList.clear()
             groupList.addAll(groups)
             groupListView.post {
