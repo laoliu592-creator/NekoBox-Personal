@@ -129,8 +129,8 @@ object CrashHandler : Thread.UncaughtExceptionHandler {
                 .start()
             val inputStream = process.inputStream
             val bufferedReader = BufferedReader(InputStreamReader(inputStream))
-            var line: String?
-            while (bufferedReader.readLine().also { line = it } != null) {
+            while (true) {
+                val line = bufferedReader.readLine() ?: break
                 val matcher = propertiesPattern.matcher(line)
                 if (matcher.matches()) {
                     val key = matcher.group(1) ?: continue
