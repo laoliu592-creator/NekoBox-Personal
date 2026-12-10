@@ -278,20 +278,20 @@
     <color name="material_yellow_accent_400">#FFEA00</color>
     <color name="material_yellow_accent_700">#FFD600</color>
 
-    <color name="sora_teal_100">#B8E4DF</color>
-    <color name="sora_teal_300">#62BDB3</color>
-    <color name="sora_teal_700">#167C80</color>
-    <color name="sora_teal_900">#0D555B</color>
-    <color name="sora_mint_500">#42BFAE</color>
+    <color name="sora_teal_100">#526984</color>
+    <color name="sora_teal_300">#526984</color>
+    <color name="sora_teal_700">#526984</color>
+    <color name="sora_teal_900">#526984</color>
+    <color name="sora_mint_500">#526984</color>
 
     <!-- Shadowsocks paper-plane slate blue palette sampled from the supplied logo -->
-    <color name="shadowsocks_blue_50">#F1F3F6</color>
-    <color name="shadowsocks_blue_100">#DDE3EA</color>
-    <color name="shadowsocks_blue_300">#A9B7C8</color>
-    <color name="shadowsocks_blue_500">#7388A1</color>
-    <color name="shadowsocks_blue_600">#627A95</color>
+    <color name="shadowsocks_blue_50">#526984</color>
+    <color name="shadowsocks_blue_100">#526984</color>
+    <color name="shadowsocks_blue_300">#526984</color>
+    <color name="shadowsocks_blue_500">#526984</color>
+    <color name="shadowsocks_blue_600">#526984</color>
     <color name="shadowsocks_blue_700">#526984</color>
-    <color name="shadowsocks_blue_900">#35485F</color>
+    <color name="shadowsocks_blue_900">#526984</color>
 
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
