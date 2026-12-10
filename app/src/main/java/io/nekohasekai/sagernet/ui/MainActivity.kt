@@ -13,6 +13,10 @@ import androidx.activity.addCallback
 import androidx.annotation.IdRes
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.preference.PreferenceDataStore
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
@@ -54,6 +58,12 @@ class MainActivity : ThemedActivity(),
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.statusBarColor = android.graphics.Color.TRANSPARENT
+        window.navigationBarColor = android.graphics.Color.TRANSPARENT
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = false
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightNavigationBars = true
+
         binding = LayoutMainBinding.inflate(layoutInflater)
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             displayFragmentWithId(item.itemId)
@@ -73,6 +83,24 @@ class MainActivity : ThemedActivity(),
         binding.stats.setOnClickListener { if (DataStore.serviceState.connected) binding.stats.testConnection() }
 
         setContentView(binding.root)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { root, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            root.findViewById<com.google.android.material.appbar.AppBarLayout>(R.id.appbar)?.apply {
+                updatePadding(top = systemBars.top)
+            }
+            binding.bottomNavigation.updatePadding(bottom = systemBars.bottom)
+            val bottomInset = systemBars.bottom
+            binding.fragmentHolder.layoutParams = binding.fragmentHolder.layoutParams.apply {
+                (this as android.view.ViewGroup.MarginLayoutParams).bottomMargin =
+                    (64 * resources.displayMetrics.density).toInt() + bottomInset
+            }
+            binding.stats.layoutParams = binding.stats.layoutParams.apply {
+                (this as android.view.ViewGroup.MarginLayoutParams).bottomMargin =
+                    (64 * resources.displayMetrics.density).toInt() + bottomInset
+            }
+            insets
+        }
+        ViewCompat.requestApplyInsets(binding.root)
         changeState(BaseService.State.Idle)
         connection.connect(this, this)
         DataStore.configurationStore.registerChangeListener(this)
