@@ -1,8 +1,5 @@
 name: Preview Build
 on:
-  push:
-    branches:
-      - ui/professional-refresh
   pull_request:
     branches:
       - main
