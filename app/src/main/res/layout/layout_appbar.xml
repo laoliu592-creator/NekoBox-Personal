@@ -12,7 +12,7 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/sora_surface"
+        android:background="@color/shadowsocks_blue_700"
         android:theme="@style/ThemeOverlay.AppCompat.Light"
         android:touchscreenBlocksFocus="false"
         app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
