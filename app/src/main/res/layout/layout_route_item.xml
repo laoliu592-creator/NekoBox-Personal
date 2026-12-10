@@ -6,11 +6,11 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="7dp"
-    app:cardBackgroundColor="#FFFFFF"
+    app:cardBackgroundColor="@color/sora_surface"
     app:cardCornerRadius="16dp"
     app:cardElevation="0dp"
     app:strokeWidth="1dp"
-    app:strokeColor="#E5EAF0">
+    app:strokeColor="@color/sora_outline">
 
     <LinearLayout
         android:id="@+id/content_lin"
