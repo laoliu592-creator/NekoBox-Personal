@@ -289,6 +289,7 @@ class AssetsActivity : ThemedActivity() {
         val cacheFile = File(file.parentFile, file.name + ".tmp")
         val backupFile = File(file.parentFile, file.name + ".bak")
         val versionTmp = File(versionFile.parentFile, versionFile.name + ".tmp")
+        val versionBackup = File(versionFile.parentFile, versionFile.name + ".bak")
 
         try {
             val response = client.newRequest().apply {
@@ -323,6 +324,7 @@ class AssetsActivity : ThemedActivity() {
             cacheFile.parentFile?.mkdirs()
             cacheFile.delete()
             backupFile.delete()
+            versionBackup.delete()
             versionTmp.delete()
 
             client.newRequest().apply {
@@ -344,7 +346,7 @@ class AssetsActivity : ThemedActivity() {
                         if (count < 0) break
                         digest.update(buffer, 0, count)
                     }
-                    digest.digest().joinToString("") { "%02x".format(it) }
+                    digest.digest().joinToString("") { "%02x".format(it.toInt() and 0xff) }
                 }
                 if (!actualDigest.equals(expectedDigest, ignoreCase = true)) {
                     error("SHA-256 verification failed for $fileName")
@@ -362,19 +364,22 @@ class AssetsActivity : ThemedActivity() {
 
             try {
                 versionTmp.writeText(tagName)
-                if (versionFile.exists() && !versionFile.delete()) {
-                    error("Unable to replace version record")
+                if (versionFile.exists() && !versionFile.renameTo(versionBackup)) {
+                    error("Unable to preserve previous version record")
                 }
                 if (!versionTmp.renameTo(versionFile)) {
+                    if (versionBackup.exists()) versionBackup.renameTo(versionFile)
                     error("Unable to save version record")
                 }
             } catch (error: Throwable) {
                 file.delete()
                 if (backupFile.exists()) backupFile.renameTo(file)
+                if (versionBackup.exists() && !versionFile.exists()) versionBackup.renameTo(versionFile)
                 throw error
             }
 
             backupFile.delete()
+            versionBackup.delete()
             adapter.reloadAssets()
 
             onMainDispatcher {
@@ -383,6 +388,7 @@ class AssetsActivity : ThemedActivity() {
         } finally {
             cacheFile.delete()
             versionTmp.delete()
+            versionBackup.delete()
             client.close()
         }
     }
