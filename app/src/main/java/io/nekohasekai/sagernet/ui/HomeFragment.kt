@@ -3,14 +3,14 @@ package io.nekohasekai.sagernet.ui
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
-import com.google.android.material.button.MaterialButton
 import io.nekohasekai.sagernet.R
+import io.nekohasekai.sagernet.bg.BaseService
 import io.nekohasekai.sagernet.database.DataStore
 
 class HomeFragment : ToolbarFragment(R.layout.layout_home) {
 
     private lateinit var status: TextView
-    private lateinit var connectButton: MaterialButton
+    private lateinit var connectButton: View
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -34,8 +34,13 @@ class HomeFragment : ToolbarFragment(R.layout.layout_home) {
 
     private fun updateConnectionState() {
         val state = DataStore.serviceState
-        val connected = state.connected
-        status.text = if (connected) "已连接" else if (state.started) "正在连接" else "未连接"
-        connectButton.text = if (state.canStop) "断开" else "连接"
+        status.text = when (state) {
+            BaseService.State.Connected -> "已连接"
+            BaseService.State.Connecting -> "正在连接"
+            BaseService.State.Stopping -> "正在断开"
+            else -> "未连接"
+        }
+        connectButton.isEnabled =
+            state != BaseService.State.Connecting && state != BaseService.State.Stopping
     }
 }
