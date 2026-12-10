@@ -11,7 +11,7 @@
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="?attr/actionBarSize"
         android:background="@color/sora_surface"
         android:theme="@style/ThemeOverlay.AppCompat.Light"
         android:touchscreenBlocksFocus="false"
