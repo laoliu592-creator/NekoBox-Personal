@@ -22,6 +22,7 @@ import moe.matsuri.nb4a.utils.Util
 import org.json.JSONObject
 import java.io.File
 import java.io.FileWriter
+import java.security.MessageDigest
 import java.util.*
 import java.util.concurrent.atomic.AtomicInteger
 
@@ -273,10 +274,11 @@ class AssetsActivity : ThemedActivity() {
     )
 
     suspend fun updateAsset(file: File, versionFile: File, localVersion: String) {
-        var fileName = file.name
-
-        val ruleProvider = rulesProviders[DataStore.rulesProvider]
+        val fileName = file.name
+        val ruleProvider = rulesProviders.getOrNull(DataStore.rulesProvider)
+            ?: error("Invalid rule data provider: ${DataStore.rulesProvider}")
         val repo = ruleProvider.repoByFileName[fileName]
+            ?: error("No data source configured for $fileName")
 
         val client = Libcore.newHttpClient().apply {
             modernTLS()
@@ -284,14 +286,18 @@ class AssetsActivity : ThemedActivity() {
             trySocks5(DataStore.mixedPort)
         }
 
+        val cacheFile = File(file.parentFile, file.name + ".tmp")
+        val backupFile = File(file.parentFile, file.name + ".bak")
+        val versionTmp = File(versionFile.parentFile, versionFile.name + ".tmp")
+
         try {
-            var response = client.newRequest().apply {
+            val response = client.newRequest().apply {
                 setURL("https://api.github.com/repos/$repo/releases/latest")
             }.execute()
 
             val release = JSONObject(Util.getStringBox(response.contentString))
-            val tagName = release.optString("tag_name")
-
+            val tagName = release.optString("tag_name").takeIf { it.isNotBlank() }
+                ?: error("Latest release from $repo has no tag")
             if (tagName == localVersion) {
                 onMainDispatcher {
                     snackbar(R.string.route_asset_no_update).show()
@@ -299,35 +305,84 @@ class AssetsActivity : ThemedActivity() {
                 return
             }
 
-            val releaseAssets = release.getJSONArray("assets").filterIsInstance<JSONObject>()
-            val assetToDownload = releaseAssets.find { it.getStr("name") == fileName }
-                ?: error("File $fileName not found in release ${release["url"]}")
-            val browserDownloadUrl = assetToDownload.getStr("browser_download_url")
+            val releaseAssets = release.optJSONArray("assets")
+                ?: error("Latest release from $repo has no assets")
+            val assetToDownload = (0 until releaseAssets.length())
+                .map { releaseAssets.getJSONObject(it) }
+                .firstOrNull { it.optString("name") == fileName }
+                ?: error("File $fileName not found in release $tagName")
 
-            response = client.newRequest().apply {
-                setURL(browserDownloadUrl)
-            }.execute()
+            val browserDownloadUrl = assetToDownload.optString("browser_download_url")
+                .takeIf { it.startsWith("https://") }
+                ?: error("Invalid download URL for $fileName")
+            val expectedSize = assetToDownload.optLong("size", -1L)
+            val expectedDigest = assetToDownload.optString("digest").takeIf {
+                it.startsWith("sha256:", ignoreCase = true)
+            }?.substringAfter(':')
 
-            val cacheFile = File(file.parentFile, file.name + ".tmp")
             cacheFile.parentFile?.mkdirs()
+            cacheFile.delete()
+            backupFile.delete()
+            versionTmp.delete()
 
-            response.writeTo(cacheFile.canonicalPath)
+            client.newRequest().apply {
+                setURL(browserDownloadUrl)
+            }.execute().writeTo(cacheFile.canonicalPath)
 
-            if (fileName.endsWith(".xz")) {
-                Libcore.unxz(cacheFile.absolutePath, file.absolutePath)
-                cacheFile.delete()
-            } else {
-                cacheFile.renameTo(file)
+            if (!cacheFile.isFile || cacheFile.length() <= 0L) {
+                error("Downloaded $fileName is empty")
+            }
+            if (expectedSize >= 0L && cacheFile.length() != expectedSize) {
+                error("Downloaded $fileName has unexpected size: ${cacheFile.length()} / $expectedSize")
+            }
+            if (expectedDigest != null) {
+                val digest = MessageDigest.getInstance("SHA-256")
+                val actualDigest = cacheFile.inputStream().use { input ->
+                    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                    while (true) {
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        digest.update(buffer, 0, count)
+                    }
+                    digest.digest().joinToString("") { "%02x".format(it) }
+                }
+                if (!actualDigest.equals(expectedDigest, ignoreCase = true)) {
+                    error("SHA-256 verification failed for $fileName")
+                }
             }
 
-            versionFile.writeText(tagName)
+            // Keep the previous usable database until the downloaded file is ready.
+            if (file.exists() && !file.renameTo(backupFile)) {
+                error("Unable to preserve the current $fileName")
+            }
+            if (!cacheFile.renameTo(file)) {
+                if (backupFile.exists()) backupFile.renameTo(file)
+                error("Unable to install the new $fileName")
+            }
 
+            try {
+                versionTmp.writeText(tagName)
+                if (versionFile.exists() && !versionFile.delete()) {
+                    error("Unable to replace version record")
+                }
+                if (!versionTmp.renameTo(versionFile)) {
+                    error("Unable to save version record")
+                }
+            } catch (error: Throwable) {
+                file.delete()
+                if (backupFile.exists()) backupFile.renameTo(file)
+                throw error
+            }
+
+            backupFile.delete()
             adapter.reloadAssets()
 
             onMainDispatcher {
                 snackbar(R.string.route_asset_updated).show()
             }
         } finally {
+            cacheFile.delete()
+            versionTmp.delete()
             client.close()
         }
     }
