@@ -220,21 +220,21 @@ class ConfigurationFragment @JvmOverloads constructor(
             val fragment = getCurrentGroupFragment()
 
             if (fragment != null) {
-                val selectedProxy = selectedItem?.id ?: DataStore.selectedProxy
-                val selectedProfileIndex =
-                    fragment.adapter!!.configurationIdList.indexOf(selectedProxy)
-                if (selectedProfileIndex != -1) {
-                    val layoutManager = fragment.layoutManager
-                    val first = layoutManager.findFirstVisibleItemPosition()
-                    val last = layoutManager.findLastVisibleItemPosition()
+                val currentAdapter = fragment.adapter ?: return@setOnClickListener
+                if (!fragment::configurationListView.isInitialized ||
+                    !fragment::layoutManager.isInitialized
+                ) return@setOnClickListener
 
+                val selectedProxy = selectedItem?.id ?: DataStore.selectedProxy
+                val selectedProfileIndex = currentAdapter.configurationIdList.indexOf(selectedProxy)
+                if (selectedProfileIndex >= 0) {
+                    val first = fragment.layoutManager.findFirstVisibleItemPosition()
+                    val last = fragment.layoutManager.findLastVisibleItemPosition()
                     if (selectedProfileIndex !in first..last) {
                         fragment.configurationListView.scrollTo(selectedProfileIndex, true)
                         return@setOnClickListener
                     }
-
                 }
-
                 fragment.configurationListView.scrollTo(0)
             }
 
@@ -1013,7 +1013,13 @@ class ConfigurationFragment @JvmOverloads constructor(
             }
         }
 
-        override suspend fun groupUpdated(groupId: Long) = Unit
+        override suspend fun groupUpdated(groupId: Long) {
+            if (groupList.none { it.id == groupId }) {
+                reload()
+                return
+            }
+            reload(now = true)
+        }
 
         override suspend fun onAdd(profile: ProxyEntity) {
             if (groupList.find { it.id == profile.groupId } == null) {
@@ -1103,8 +1109,10 @@ class ConfigurationFragment @JvmOverloads constructor(
             } else if (!::configurationListView.isInitialized) {
                 onViewCreated(requireView(), null)
             }
-            checkOrderMenu()
-            configurationListView.requestFocus()
+            if (::configurationListView.isInitialized) {
+                checkOrderMenu()
+                configurationListView.requestFocus()
+            }
         }
 
         fun checkOrderMenu() {
