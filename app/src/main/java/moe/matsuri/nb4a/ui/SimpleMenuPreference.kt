@@ -18,6 +18,7 @@ package moe.matsuri.nb4a.ui
 
 import android.content.Context
 import android.util.AttributeSet
+import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
@@ -26,7 +27,6 @@ import androidx.core.content.ContextCompat
 import androidx.preference.DropDownPreference
 import androidx.preference.PreferenceViewHolder
 import io.nekohasekai.sagernet.R
-import io.nekohasekai.sagernet.ktx.getColorAttr
 
 /**
  * Bend [DropDownPreference] to support
@@ -71,7 +71,16 @@ open class SimpleMenuPreference
         override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup): View {
             val view: View = super.getDropDownView(position, convertView, parent)
             if (position == currentPosition) {
-                view.setBackgroundColor(context.getColorAttr(R.attr.colorMaterial100))
+                val colorValue = TypedValue()
+                context.theme.resolveAttribute(R.attr.colorMaterial100, colorValue, true)
+                val selectedBackground = when {
+                    colorValue.resourceId != 0 ->
+                        ContextCompat.getColor(context, colorValue.resourceId)
+                    colorValue.type in TypedValue.TYPE_FIRST_COLOR_INT..TypedValue.TYPE_LAST_COLOR_INT ->
+                        colorValue.data
+                    else -> ContextCompat.getColor(context, R.color.shadowsocks_blue_50)
+                }
+                view.setBackgroundColor(selectedBackground)
             } else {
                 view.setBackgroundColor(
                     ContextCompat.getColor(
