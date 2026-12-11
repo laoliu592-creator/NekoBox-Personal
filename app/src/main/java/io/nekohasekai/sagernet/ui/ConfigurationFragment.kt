@@ -221,21 +221,21 @@ class ConfigurationFragment @JvmOverloads constructor(
 
             if (fragment != null) {
                 val currentAdapter = fragment.adapter ?: return@setOnClickListener
-                if (!fragment::configurationListView.isInitialized ||
-                    !fragment::layoutManager.isInitialized
-                ) return@setOnClickListener
-
-                val selectedProxy = selectedItem?.id ?: DataStore.selectedProxy
-                val selectedProfileIndex = currentAdapter.configurationIdList.indexOf(selectedProxy)
-                if (selectedProfileIndex >= 0) {
-                    val first = fragment.layoutManager.findFirstVisibleItemPosition()
-                    val last = fragment.layoutManager.findLastVisibleItemPosition()
-                    if (selectedProfileIndex !in first..last) {
-                        fragment.configurationListView.scrollTo(selectedProfileIndex, true)
-                        return@setOnClickListener
+                try {
+                    val selectedProxy = selectedItem?.id ?: DataStore.selectedProxy
+                    val selectedProfileIndex = currentAdapter.configurationIdList.indexOf(selectedProxy)
+                    if (selectedProfileIndex >= 0) {
+                        val first = fragment.layoutManager.findFirstVisibleItemPosition()
+                        val last = fragment.layoutManager.findLastVisibleItemPosition()
+                        if (selectedProfileIndex !in first..last) {
+                            fragment.configurationListView.scrollTo(selectedProfileIndex, true)
+                            return@setOnClickListener
+                        }
                     }
+                    fragment.configurationListView.scrollTo(0)
+                } catch (_: UninitializedPropertyAccessException) {
+                    return@setOnClickListener
                 }
-                fragment.configurationListView.scrollTo(0)
             }
 
         }
