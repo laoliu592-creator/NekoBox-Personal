@@ -56,9 +56,9 @@
         <item name="actionBarStyle">@style/Widget.MaterialComponents.ActionBar.Solid</item>
         <item name="actionModeCloseDrawable">@drawable/ic_navigation_close</item>
         <item name="colorButtonNormal">?colorAccent</item>
-        <item name="android:statusBarColor">?colorPrimary</item>
+        <item name="android:statusBarColor">@color/sora_page_background</item>
         <item name="android:navigationBarColor">?colorPrimary</item>
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">false</item>
         <item name="colorPrimary">@color/shadowsocks_blue_700</item>
         <item name="colorPrimaryDark">@color/shadowsocks_blue_900</item>
