@@ -33,7 +33,7 @@ object SubscriptionUpdater {
                 ?: return
         val now = System.currentTimeMillis() / 1000L
         var minInitDelay =
-            subscriptions.minOf { now - (it.subscription?.lastUpdated ?: now) - (minDelay * 60) }
+            subscriptions.minOf { now - (it.subscription?.lastUpdated?.toLong() ?: now) - (minDelay * 60L) }
         if (minDelay < 15) minDelay = 15
         if (minInitDelay > 60) minInitDelay = 60
 
