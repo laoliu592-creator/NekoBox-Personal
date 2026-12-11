@@ -284,9 +284,24 @@ fun Context.getColour(@ColorRes colorRes: Int): Int {
 }
 
 fun Context.getColorAttr(@AttrRes resId: Int): Int {
-    return ContextCompat.getColor(this, TypedValue().also {
-        theme.resolveAttribute(resId, it, true)
-    }.resourceId)
+    val value = TypedValue()
+    if (!theme.resolveAttribute(resId, value, true)) {
+        return ContextCompat.getColor(this, R.color.shadowsocks_blue_500)
+    }
+
+    if (value.resourceId != 0) {
+        return try {
+            ContextCompat.getColor(this, value.resourceId)
+        } catch (_: Resources.NotFoundException) {
+            ContextCompat.getColor(this, R.color.shadowsocks_blue_500)
+        }
+    }
+
+    if (value.type in TypedValue.TYPE_FIRST_COLOR_INT..TypedValue.TYPE_LAST_COLOR_INT) {
+        return value.data
+    }
+
+    return ContextCompat.getColor(this, R.color.shadowsocks_blue_500)
 }
 
 val isExpert: Boolean by lazy { BuildConfig.DEBUG || DataStore.isExpert }
