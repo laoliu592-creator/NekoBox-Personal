@@ -24,15 +24,16 @@ object SubscriptionUpdater {
         RemoteWorkManager.getInstance(app).cancelUniqueWork(WORK_NAME)
 
         val subscriptions = SagerDatabase.groupDao.subscriptions()
-            .filter { it.subscription!!.autoUpdate }
+            .filter { it.subscription?.autoUpdate == true }
         if (subscriptions.isEmpty()) return
 
         // PeriodicWorkRequest.MIN_PERIODIC_INTERVAL_MILLIS
         var minDelay =
-            subscriptions.minByOrNull { it.subscription!!.autoUpdateDelay }!!.subscription!!.autoUpdateDelay.toLong()
+            subscriptions.minOfOrNull { it.subscription?.autoUpdateDelay?.toLong() ?: Long.MAX_VALUE }
+                ?: return
         val now = System.currentTimeMillis() / 1000L
         var minInitDelay =
-            subscriptions.minOf { now - it.subscription!!.lastUpdated - (minDelay * 60) }
+            subscriptions.minOf { now - (it.subscription?.lastUpdated ?: now) - (minDelay * 60) }
         if (minDelay < 15) minDelay = 15
         if (minInitDelay > 60) minInitDelay = 60
 
@@ -63,14 +64,14 @@ object SubscriptionUpdater {
 
         override suspend fun doWork(): Result {
             var subscriptions =
-                SagerDatabase.groupDao.subscriptions().filter { it.subscription!!.autoUpdate }
+                SagerDatabase.groupDao.subscriptions().filter { it.subscription?.autoUpdate == true }
             if (!DataStore.serviceState.connected) {
                 Logs.d("work: not connected")
-                subscriptions = subscriptions.filter { !it.subscription!!.updateWhenConnectedOnly }
+                subscriptions = subscriptions.filter { it.subscription?.updateWhenConnectedOnly != true }
             }
 
             if (subscriptions.isNotEmpty()) for (profile in subscriptions) {
-                val subscription = profile.subscription!!
+                val subscription = profile.subscription ?: continue
 
                 if (((System.currentTimeMillis() / 1000).toInt() - subscription.lastUpdated) < subscription.autoUpdateDelay * 60) {
                     Logs.d("work: not updating " + profile.displayName())
