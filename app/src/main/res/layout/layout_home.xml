@@ -27,6 +27,7 @@
         android:layout_weight="0.75" />
 
     <FrameLayout
+        android:id="@+id/home_connect_glow"
         android:layout_width="264dp"
         android:layout_height="264dp"
         android:layout_gravity="center"
