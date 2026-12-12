@@ -15,12 +15,14 @@ class HomeFragment : ToolbarFragment(R.layout.layout_home) {
     private lateinit var status: TextView
     private lateinit var connectButton: MaterialCardView
     private lateinit var connectIcon: ImageView
+    private lateinit var connectGlow: View
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         status = view.findViewById(R.id.home_status)
         connectButton = view.findViewById(R.id.home_connect)
         connectIcon = connectButton.findViewById(R.id.home_connect_icon)
+        connectGlow = view.findViewById(R.id.home_connect_glow)
 
         connectButton.setOnClickListener {
             (requireActivity() as MainActivity).toggleService()
@@ -52,6 +54,13 @@ class HomeFragment : ToolbarFragment(R.layout.layout_home) {
             requireContext(),
             if (connected) R.color.white else R.color.sora_text_secondary
         )
+        connectGlow.visibility = if (connected) View.VISIBLE else View.INVISIBLE
+        connectButton.cardElevation = if (connected) 8f * resources.displayMetrics.density else 0f
+        connectButton.strokeWidth = if (connected) {
+            (2f * resources.displayMetrics.density).toInt()
+        } else {
+            (1f * resources.displayMetrics.density).toInt()
+        }
         connectButton.setCardBackgroundColor(if (connected) primaryColor else surfaceColor)
         connectButton.strokeColor = ContextCompat.getColor(
             requireContext(),
