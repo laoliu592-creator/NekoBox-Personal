@@ -278,11 +278,11 @@
     <color name="material_yellow_accent_400">#FFEA00</color>
     <color name="material_yellow_accent_700">#FFD600</color>
 
-    <color name="sora_teal_100">#526984</color>
-    <color name="sora_teal_300">#526984</color>
-    <color name="sora_teal_700">#526984</color>
-    <color name="sora_teal_900">#526984</color>
-    <color name="sora_mint_500">#526984</color>
+    <color name="sora_teal_100">#55D6B0</color>
+    <color name="sora_teal_300">#55D6B0</color>
+    <color name="sora_teal_700">#55D6B0</color>
+    <color name="sora_teal_900">#55D6B0</color>
+    <color name="sora_mint_500">#55D6B0</color>
 
     <!-- Shadowsocks paper-plane slate blue palette sampled from the supplied logo -->
     <color name="shadowsocks_blue_50">#EEF2F6</color>
@@ -307,9 +307,9 @@
 
 
     <!-- Shared light UI surfaces -->
-    <color name="sora_page_background">#F3F6F9</color>
-    <color name="sora_surface">#FFFFFF</color>
-    <color name="sora_outline">#D9E1E9</color>
-    <color name="sora_text_primary">#263445</color>
-    <color name="sora_text_secondary">#68788A</color>
+    <color name="sora_page_background">#080D10</color>
+    <color name="sora_surface">#1B2228</color>
+    <color name="sora_outline">#343E46</color>
+    <color name="sora_text_primary">#F1F5F7</color>
+    <color name="sora_text_secondary">#929DA6</color>
 </resources>
