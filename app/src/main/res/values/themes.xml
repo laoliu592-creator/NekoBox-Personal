@@ -6,12 +6,12 @@
         <item name="colorButtonNormal">?colorAccent</item>
         <item name="android:statusBarColor">@color/sora_page_background</item>
         <item name="android:navigationBarColor">@color/sora_page_background</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowBackground">@color/sora_page_background</item>
         <item name="android:windowLightNavigationBar">false</item>
-        <item name="colorPrimary">@color/shadowsocks_blue_700</item>
-        <item name="colorPrimaryDark">@color/shadowsocks_blue_900</item>
-        <item name="colorAccent">#526984</item>
+        <item name="colorPrimary">#1B2228</item>
+        <item name="colorPrimaryDark">#080D10</item>
+        <item name="colorAccent">#55D6B0</item>
 
         <item name="colorMaterial100">#E8EDF2</item>
         <item name="colorMaterial300">#C7D2DE</item>
@@ -57,12 +57,12 @@
         <item name="actionModeCloseDrawable">@drawable/ic_navigation_close</item>
         <item name="colorButtonNormal">?colorAccent</item>
         <item name="android:statusBarColor">@color/sora_page_background</item>
-        <item name="android:navigationBarColor">?colorPrimary</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/sora_page_background</item>
+        <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
-        <item name="colorPrimary">@color/shadowsocks_blue_700</item>
-        <item name="colorPrimaryDark">@color/shadowsocks_blue_900</item>
-        <item name="colorAccent">#526984</item>
+        <item name="colorPrimary">#1B2228</item>
+        <item name="colorPrimaryDark">#080D10</item>
+        <item name="colorAccent">#55D6B0</item>
 
         <item name="colorMaterial100">#E8EDF2</item>
         <item name="colorMaterial300">#C7D2DE</item>
@@ -142,11 +142,11 @@
     <style name="Theme.Start" parent="Theme.MaterialComponents.Light">
         <item name="android:statusBarColor">@color/sora_page_background</item>
         <item name="android:navigationBarColor">@color/sora_page_background</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowBackground">@color/sora_page_background</item>
         <item name="android:windowLightNavigationBar">false</item>
-        <item name="colorPrimary">@android:color/transparent</item>
-        <item name="colorPrimaryDark">@android:color/transparent</item>
+        <item name="colorPrimary">#1B2228</item>
+        <item name="colorPrimaryDark">#080D10</item>
         <item name="android:backgroundDimEnabled">false</item>
         <item name="android:windowNoTitle">true</item>
         <item name="windowActionBar">false</item>
