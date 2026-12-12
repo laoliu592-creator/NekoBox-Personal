@@ -282,7 +282,7 @@ class MainActivity : ThemedActivity(),
     }
 
     fun displayFragmentWithId(@IdRes id: Int): Boolean {
-        binding.stats.visibility = if (id == R.id.nav_home) android.view.View.VISIBLE else android.view.View.GONE
+        binding.stats.visibility = android.view.View.GONE
         when (id) {
             R.id.nav_home -> displayFragment(HomeFragment())
             R.id.nav_configuration -> {
