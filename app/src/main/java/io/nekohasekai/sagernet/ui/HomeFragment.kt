@@ -81,11 +81,11 @@ class HomeFragment : ToolbarFragment(R.layout.layout_home) {
             else -> "未连接"
         }
         val connected = state == BaseService.State.Connected
-        val primaryColor = ContextCompat.getColor(requireContext(), R.color.sora_accent)
+        val primaryColor = ContextCompat.getColor(requireContext(), R.color.sora_mint_500)
         val surfaceColor = ContextCompat.getColor(requireContext(), R.color.sora_surface)
         val iconColor = ContextCompat.getColor(
             requireContext(),
-            if (connected) R.color.sora_accent else R.color.sora_text_secondary
+            if (connected) R.color.sora_mint_500 else R.color.sora_text_secondary
         )
         connectGlow.visibility = if (connected) View.VISIBLE else View.INVISIBLE
         connectButton.cardElevation = if (connected) 10f * resources.displayMetrics.density else 4f * resources.displayMetrics.density
