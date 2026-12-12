@@ -4,16 +4,18 @@
     android:id="@+id/appbar"
     android:layout_width="match_parent"
     android:layout_height="?attr/actionBarSize"
-    android:background="?attr/colorPrimary"
-    android:elevation="4dp">
+    android:background="@color/shadowsocks_blue_700"
+    android:elevation="0dp"
+    app:liftOnScroll="true">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="?attr/colorPrimary"
-        android:theme="?actionBarTheme"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/shadowsocks_blue_700"
+        android:theme="@style/ThemeOverlay.AppCompat.Light"
         android:touchscreenBlocksFocus="false"
-        app:popupTheme="@style/ThemeOverlay.AppCompat.DayNight"
-        app:title="@string/app_name" />
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
+        app:title=""
+        app:contentInsetStartWithNavigation="20dp" />
 </com.google.android.material.appbar.AppBarLayout>

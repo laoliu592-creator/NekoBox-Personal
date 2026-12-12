@@ -1,25 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
-    <PreferenceCategory app:title="@string/general_settings">
+    <PreferenceScreen
+        app:key="settings_general"
+        app:title="@string/general_settings"
+        app:icon="@drawable/ic_action_settings">
         <SwitchPreference
             app:defaultValue="false"
             app:icon="@drawable/ic_communication_phonelink_ring"
             app:key="isAutoConnect"
             app:summary="@string/auto_connect_summary"
             app:title="@string/auto_connect" />
-        <moe.matsuri.nb4a.ui.ColorPickerPreference
-            android:title="@string/theme"
-            app:icon="@drawable/ic_baseline_color_lens_24"
-            app:key="appTheme" />
-        <moe.matsuri.nb4a.ui.SimpleMenuPreference
-            app:defaultValue="0"
-            app:entries="@array/night_mode"
-            app:entryValues="@array/int_array_4"
-            app:icon="@drawable/ic_baseline_wb_sunny_24"
-            app:key="nightTheme"
-            app:title="@string/night_mode"
-            app:useSimpleSummaryProvider="true" />
+
         <moe.matsuri.nb4a.ui.SimpleMenuPreference
             app:defaultValue="vpn"
             app:entries="@array/service_modes"
@@ -53,6 +45,7 @@
             app:useSimpleSummaryProvider="true" />
         <SwitchPreference
             app:defaultValue="true"
+            app:icon="@drawable/ic_baseline_multiline_chart_24"
             app:key="profileTrafficStatistics"
             app:summary="@string/profile_traffic_statistics_summary"
             app:title="@string/profile_traffic_statistics" />
@@ -64,6 +57,7 @@
             app:title="@string/show_direct_speed"
             app:useSimpleSummaryProvider="true" />
         <SwitchPreference
+            app:icon="@drawable/ic_baseline_layers_24"
             app:key="showGroupInNotification"
             app:title="@string/show_group_in_notification" />
         <SwitchPreference
@@ -94,9 +88,12 @@
             app:key="globalCustomConfig"
             app:title="@string/custom_config"
             app:useSimpleSummaryProvider="true" />
-    </PreferenceCategory>
+    </PreferenceScreen>
 
-    <PreferenceCategory app:title="@string/cag_route">
+    <PreferenceScreen
+        app:key="settings_route"
+        app:title="@string/cag_route"
+        app:icon="@drawable/ic_maps_directions">
         <SwitchPreference
             app:icon="@drawable/ic_navigation_apps"
             app:key="proxyApps"
@@ -107,6 +104,7 @@
             app:key="bypassLan"
             app:title="@string/route_opt_bypass_lan" />
         <SwitchPreference
+            app:icon="@drawable/ic_baseline_rule_folder_24"
             app:key="bypassLanInCore"
             app:title="@string/bypass_lan_in_core" />
         <moe.matsuri.nb4a.ui.SimpleMenuPreference
@@ -138,9 +136,12 @@
             app:key="rulesProvider"
             app:title="@string/route_rules_provider"
             app:useSimpleSummaryProvider="true" />
-    </PreferenceCategory>
+    </PreferenceScreen>
 
-    <PreferenceCategory app:title="@string/cag_dns">
+    <PreferenceScreen
+        app:key="settings_dns"
+        app:title="@string/cag_dns"
+        app:icon="@drawable/ic_action_dns">
         <EditTextPreference
             app:defaultValue="https://dns.google/dns-query"
             app:icon="@drawable/ic_action_dns"
@@ -151,6 +152,7 @@
             app:defaultValue="auto"
             app:entries="@array/dns_network_select"
             app:entryValues="@array/dns_network_select"
+            app:icon="@drawable/baseline_public_24"
             app:key="domain_strategy_for_remote"
             app:title="@string/domain_strategy_for_remote"
             app:useSimpleSummaryProvider="true" />
@@ -164,6 +166,7 @@
             app:defaultValue="auto"
             app:entries="@array/dns_network_select"
             app:entryValues="@array/dns_network_select"
+            app:icon="@drawable/baseline_public_24"
             app:key="domain_strategy_for_direct"
             app:title="@string/domain_strategy_for_direct"
             app:useSimpleSummaryProvider="true" />
@@ -171,6 +174,7 @@
             app:defaultValue="auto"
             app:entries="@array/dns_network_select"
             app:entryValues="@array/dns_network_select"
+            app:icon="@drawable/baseline_public_24"
             app:key="domain_strategy_for_server"
             app:title="@string/domain_strategy_for_server"
             app:useSimpleSummaryProvider="true" />
@@ -186,9 +190,13 @@
             app:key="enableFakeDns"
             app:summary="@string/fakedns_message"
             app:title="@string/enable_fakedns" />
-    </PreferenceCategory>
+    </PreferenceScreen>
 
-    <PreferenceCategory app:title="@string/inbound_settings">
+    <PreferenceScreen
+        app:key="settings_inbound"
+        app:title="@string/inbound_settings"
+        app:summary="本地代理端口与访问控制"
+        app:icon="@drawable/ic_baseline_http_24">
         <EditTextPreference
             app:icon="@drawable/ic_maps_directions_boat"
             app:key="mixedPort"
@@ -196,6 +204,7 @@
             app:useSimpleSummaryProvider="true" />
         <SwitchPreference
             app:defaultValue="false"
+            app:icon="@drawable/ic_baseline_http_24"
             app:key="appendHttpProxy"
             app:summary="@string/append_http_proxy_sum"
             app:title="@string/append_http_proxy" />
@@ -204,20 +213,20 @@
             app:key="allowAccess"
             app:summary="@string/allow_access_sum"
             app:title="@string/allow_access" />
-    </PreferenceCategory>
+    </PreferenceScreen>
 
-    <PreferenceCategory app:title="@string/cag_misc">
+    <PreferenceScreen
+        app:key="settings_advanced"
+        app:title="@string/cag_misc"
+        app:summary="连接测试、安全与高级选项"
+        app:icon="@drawable/baseline_construction_24">
         <moe.matsuri.nb4a.ui.UrlTestPreference
             app:defaultValue="http://cp.cloudflare.com/"
             app:icon="@drawable/ic_baseline_cast_connected_24"
             app:key="connectionTestURL"
             app:title="@string/connection_test_url"
             app:useSimpleSummaryProvider="true" />
-        <SwitchPreference
-            app:icon="@drawable/baseline_construction_24"
-            app:key="enableClashAPI"
-            app:summary="@string/enable_clash_api_summary"
-            app:title="@string/enable_clash_api" />
+
         <SwitchPreference
             app:defaultValue="true"
             app:icon="@drawable/ic_baseline_flip_camera_android_24"
@@ -225,6 +234,7 @@
             app:title="@string/network_change_reset_connections"
             app:useSimpleSummaryProvider="true" />
         <SwitchPreference
+            app:icon="@drawable/ic_baseline_refresh_24"
             app:key="wakeResetConnections"
             app:title="@string/wake_reset_connections"
             app:useSimpleSummaryProvider="true" />
@@ -233,17 +243,20 @@
             app:key="globalAllowInsecure"
             app:title="@string/global_allow_insecure" />
         <SwitchPreference
+            app:icon="@drawable/ic_action_lock_open"
             app:key="allowInsecureOnRequest"
             app:title="@string/allow_insecure_on_request_sum" />
         <moe.matsuri.nb4a.ui.SimpleMenuPreference
             app:defaultValue="1.2"
             app:entries="@array/app_tls_version"
             app:entryValues="@array/app_tls_version"
+            app:icon="@drawable/ic_baseline_https_24"
             app:key="appTLSVersion"
             app:title="@string/app_tls_version"
             app:useSimpleSummaryProvider="true" />
         <SwitchPreference
+            app:icon="@drawable/baseline_keyboard_tab_24"
             app:key="showBottomBar"
             app:title="@string/show_bottom_bar" />
-    </PreferenceCategory>
+    </PreferenceScreen>
 </PreferenceScreen>

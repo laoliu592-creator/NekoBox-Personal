@@ -16,22 +16,15 @@ import (
 func extractAssets() {
 	useOfficialAssets := intfNB4A.UseOfficialAssets()
 
-	extract := func(name string) {
-		err := extractAssetName(name, useOfficialAssets)
-		if err != nil {
-			log.Println("Extract", geoipDat, "failed:", err)
+	for _, name := range []string{geoipDat, geositeDat, yacdDstFolder} {
+		if err := extractAssetName(name, useOfficialAssets); err != nil {
+			log.Printf("Extract %s failed: %v", name, err)
 		}
 	}
-
-	extract(geoipDat)
-	extract(geositeDat)
-	extract(yacdDstFolder)
 }
 
-// 这里解压的是 apk 里面的
+// Extract bundled APK assets without replacing a working copy until extraction succeeds.
 func extractAssetName(name string, useOfficialAssets bool) error {
-	// 支持非官方源的，就是 replaceable，放 Android 目录
-	// 不支持非官方源的，就放 file 目录
 	replaceable := true
 
 	var version string
@@ -46,123 +39,134 @@ func extractAssetName(name string, useOfficialAssets bool) error {
 	case yacdDstFolder:
 		version = yacdVersion
 		replaceable = false
+	default:
+		return fmt.Errorf("unsupported asset: %s", name)
 	}
 
-	var dir string
-	if !replaceable {
-		dir = internalAssetsPath
-	} else {
+	dir := internalAssetsPath
+	if replaceable {
 		dir = externalAssetsPath
 	}
-	dstName := dir + name
-
-	var localVersion string
-	var assetVersion string
-
-	// loadAssetVersion from APK
-	loadAssetVersion := func() error {
-		av, err := asset.Open(apkPrefix + version)
-		if err != nil {
-			return fmt.Errorf("open version in assets: %v", err)
-		}
-		b, err := io.ReadAll(av)
-		av.Close()
-		if err != nil {
-			return fmt.Errorf("read internal version: %v", err)
-		}
-		assetVersion = string(b)
-		return nil
+	if err := os.MkdirAll(dir, 0755); err != nil {
+		return fmt.Errorf("create asset directory: %w", err)
 	}
-	if err := loadAssetVersion(); err != nil {
-		return err
+	dstName := filepath.Join(dir, name)
+	versionPath := filepath.Join(dir, version)
+
+	av, err := asset.Open(apkPrefix + version)
+	if err != nil {
+		return fmt.Errorf("open version in APK: %w", err)
 	}
+	versionBytes, readErr := io.ReadAll(av)
+	closeErr := av.Close()
+	if readErr != nil {
+		return fmt.Errorf("read version in APK: %w", readErr)
+	}
+	if closeErr != nil {
+		return fmt.Errorf("close version asset: %w", closeErr)
+	}
+	assetVersion := string(versionBytes)
 
-	var doExtract bool
-
-	if _, err := os.Stat(dstName); err != nil {
-		// assetFileMissing
+	doExtract := false
+	_, statErr := os.Stat(dstName)
+	if os.IsNotExist(statErr) {
 		doExtract = true
+	} else if statErr != nil {
+		return fmt.Errorf("stat existing asset: %w", statErr)
 	} else if useOfficialAssets || !replaceable {
-		// 官方源升级
-		b, err := os.ReadFile(dir + version)
+		localVersionBytes, err := os.ReadFile(versionPath)
 		if err != nil {
-			// versionFileMissing
+			if !os.IsNotExist(err) {
+				return fmt.Errorf("read local version: %w", err)
+			}
 			doExtract = true
-			_ = os.RemoveAll(version)
 		} else {
-			localVersion = string(b)
-			if localVersion == "Custom" {
-				doExtract = false
-			} else {
-				av, err := strconv.ParseUint(assetVersion, 10, 64)
-				if err != nil {
+			localVersion := string(localVersionBytes)
+			if localVersion != "Custom" {
+				av, parseErr := strconv.ParseUint(assetVersion, 10, 64)
+				if parseErr != nil {
 					doExtract = assetVersion != localVersion
 				} else {
-					lv, err := strconv.ParseUint(localVersion, 10, 64)
-					doExtract = err != nil || av > lv
+					lv, localParseErr := strconv.ParseUint(localVersion, 10, 64)
+					doExtract = localParseErr != nil || av > lv
 				}
 			}
 		}
-	} else {
-		//非官方源不升级
 	}
 
 	if !doExtract {
 		return nil
 	}
 
+	tmpDst := dstName + ".tmp"
+	_ = os.Remove(tmpDst)
+	defer os.Remove(tmpDst)
+
 	extractXz := func(f asset.File) error {
-		tmpXzName := dstName + ".xz"
-		err := extractAsset(f, tmpXzName)
-		if err == nil {
-			err = Unxz(tmpXzName, dstName)
-			os.Remove(tmpXzName)
+		tmpXzName := dstName + ".xz.tmp"
+		defer os.Remove(tmpXzName)
+		if err := extractAsset(f, tmpXzName); err != nil {
+			return fmt.Errorf("copy compressed asset: %w", err)
 		}
-		if err != nil {
-			return fmt.Errorf("extract xz: %v", err)
+		if err := Unxz(tmpXzName, tmpDst); err != nil {
+			return fmt.Errorf("decompress asset: %w", err)
 		}
 		return nil
 	}
 
-	extracZip := func(f asset.File, outDir string) error {
-		tmpZipName := dstName + ".zip"
-		err := extractAsset(f, tmpZipName)
-		if err == nil {
-			err = Unzip(tmpZipName, outDir)
-			os.Remove(tmpZipName)
+	extractZip := func(f asset.File, outDir string) error {
+		tmpZipName := dstName + ".zip.tmp"
+		defer os.Remove(tmpZipName)
+		if err := extractAsset(f, tmpZipName); err != nil {
+			return fmt.Errorf("copy archive: %w", err)
 		}
-		if err != nil {
-			return fmt.Errorf("extract zip: %v", err)
+		if err := Unzip(tmpZipName, outDir); err != nil {
+			return fmt.Errorf("extract archive: %w", err)
 		}
 		return nil
 	}
 
 	if f, err := asset.Open(apkPrefix + name + ".xz"); err == nil {
-		extractXz(f)
-	} else if f, err := asset.Open("yacd.zip"); err == nil {
-		os.RemoveAll(dstName)
-		extracZip(f, internalAssetsPath)
-		m, err := filepath.Glob(internalAssetsPath + "/Yacd-*")
+		if err := extractXz(f); err != nil {
+			return err
+		}
+		if err := os.Rename(tmpDst, dstName); err != nil {
+			return fmt.Errorf("replace asset: %w", err)
+		}
+	} else if name == yacdDstFolder {
+		f, openErr := asset.Open("yacd.zip")
+		if openErr != nil {
+			return fmt.Errorf("open Yacd archive: %w", openErr)
+		}
+		if err := extractZip(f, internalAssetsPath); err != nil {
+			return err
+		}
+		matches, err := filepath.Glob(filepath.Join(internalAssetsPath, "Yacd-*"))
 		if err != nil {
-			return fmt.Errorf("glob Yacd: %v", err)
+			return fmt.Errorf("find Yacd directory: %w", err)
 		}
-		if len(m) != 1 {
-			return fmt.Errorf("glob Yacd found %d result, expect 1", len(m))
+		if len(matches) != 1 {
+			return fmt.Errorf("found %d Yacd directories, expected 1", len(matches))
 		}
-		err = os.Rename(m[0], dstName)
-		if err != nil {
-			return fmt.Errorf("rename Yacd: %v", err)
+		if err := os.RemoveAll(dstName); err != nil {
+			return fmt.Errorf("remove old Yacd directory: %w", err)
 		}
-
-	} // TODO normal file
-
-	o, err := os.Create(dir + version)
-	if err != nil {
-		return fmt.Errorf("create version: %v", err)
+		if err := os.Rename(matches[0], dstName); err != nil {
+			return fmt.Errorf("replace Yacd directory: %w", err)
+		}
+	} else {
+		return fmt.Errorf("asset %s not found in APK", name)
 	}
-	_, err = io.WriteString(o, assetVersion)
-	o.Close()
-	return err
+
+	versionTmp := versionPath + ".tmp"
+	if err := os.WriteFile(versionTmp, versionBytes, 0644); err != nil {
+		return fmt.Errorf("write version: %w", err)
+	}
+	if err := os.Rename(versionTmp, versionPath); err != nil {
+		_ = os.Remove(versionTmp)
+		return fmt.Errorf("replace version: %w", err)
+	}
+	return nil
 }
 
 func extractAsset(i asset.File, path string) error {
@@ -171,10 +175,14 @@ func extractAsset(i asset.File, path string) error {
 	if err != nil {
 		return err
 	}
-	defer o.Close()
-	_, err = io.Copy(o, i)
-	if err == nil {
-		log.Println("Extract >>", path)
+	_, copyErr := io.Copy(o, i)
+	closeErr := o.Close()
+	if copyErr != nil {
+		return copyErr
 	}
-	return err
+	if closeErr != nil {
+		return closeErr
+	}
+	log.Println("Extract >>", path)
+	return nil
 }

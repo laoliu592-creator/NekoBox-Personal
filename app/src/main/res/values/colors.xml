@@ -55,9 +55,9 @@
     <color name="material_blue_accent_200">#448AFF</color>
     <color name="material_blue_accent_400">#2979FF</color>
     <color name="material_blue_accent_700">#2962FF</color>
-    <color name="material_blue_grey_100">#CFD8DC</color>
+    <color name="material_blue_grey_100">#E8EDF2</color>
     <color name="material_blue_grey_200">#B0BEC5</color>
-    <color name="material_blue_grey_300">#90A4AE</color>
+    <color name="material_blue_grey_300">#C7D2DE</color>
     <color name="material_blue_grey_400">#78909C</color>
     <color name="material_blue_grey_50">#ECEFF1</color>
     <color name="material_blue_grey_500">#607D8B</color>
@@ -278,6 +278,21 @@
     <color name="material_yellow_accent_400">#FFEA00</color>
     <color name="material_yellow_accent_700">#FFD600</color>
 
+    <color name="sora_teal_100">#55D6B0</color>
+    <color name="sora_teal_300">#55D6B0</color>
+    <color name="sora_teal_700">#55D6B0</color>
+    <color name="sora_teal_900">#55D6B0</color>
+    <color name="sora_mint_500">#55D6B0</color>
+
+    <!-- Shadowsocks paper-plane slate blue palette sampled from the supplied logo -->
+    <color name="shadowsocks_blue_50">#EEF2F6</color>
+    <color name="shadowsocks_blue_100">#DCE4ED</color>
+    <color name="shadowsocks_blue_300">#AAB9C9</color>
+    <color name="shadowsocks_blue_500">#526984</color>
+    <color name="shadowsocks_blue_600">#465B74</color>
+    <color name="shadowsocks_blue_700">#526984</color>
+    <color name="shadowsocks_blue_900">#26394F</color>
+
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
@@ -288,6 +303,13 @@
     <color name="color_ng_black_accent">#9E9E9E</color>
     <color name="color_ng_black_primary">#2B2B2B</color>
 
-    <color name="preference_simple_menu_background">#FAFAFA</color>
+    <color name="preference_simple_menu_background">#FFFFFF</color>
 
+
+    <!-- Shared light UI surfaces -->
+    <color name="sora_page_background">#080D10</color>
+    <color name="sora_surface">#1B2228</color>
+    <color name="sora_outline">#343E46</color>
+    <color name="sora_text_primary">#F1F5F7</color>
+    <color name="sora_text_secondary">#929DA6</color>
 </resources>

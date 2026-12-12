@@ -135,7 +135,16 @@ abstract class GroupUpdater {
                 if (!updating.add(proxyGroup.id)) cancel()
                 GroupManager.postReload(proxyGroup.id)
 
-                val subscription = proxyGroup.subscription!!
+                val subscription = proxyGroup.subscription
+                if (subscription == null) {
+                    Logs.w("Skip subscription update: group ${proxyGroup.id} has no subscription data")
+                    finishUpdate(proxyGroup)
+                    return@coroutineScope false
+                }
+                // Older or partially imported subscription records may contain null
+                // Java bean fields. Normalize defaults before any updater path reads them.
+                subscription.applyDefaultValues()
+
                 val connected = DataStore.serviceState.connected
                 val userInterface = GroupManager.userInterface
 

@@ -99,3 +99,17 @@ Android GUI:
 Web Dashboard:
 
 - [Yacd-meta](https://github.com/MetaCubeX/Yacd-meta)
+
+## 二次开发状态 / Personal Development Status
+
+- 私人二次开发仓库：`laoliu592-creator/NekoBox-Personal`。
+- 当前开发分支：`ui/professional-refresh`；稳定分支 `main` 保持独立，未合并本开发分支。
+- 方案三界面改造持续进行中；底部导航固定为首页、节点、路由、设置四项；分组管理与订阅管理从节点页进入，不单独占用底部导航。
+- 首页连接卡片与节点页操作菜单已调整；节点卡片已统一浅色 surface、细边框和圆角，并优化名称、地址、协议与状态的单行显示及溢出处理。
+- 分组页、路由页沿用统一页面背景；本轮整理了两页布局 XML 的缩进与结构，没有改动其数据或路由业务逻辑。
+- 核心代理、VPN、配置与连接逻辑以保留为原则；界面调整不代表底层 VPN 能力已移除。
+- 启动器已接入用户提供的原始 JPG（`app/src/main/res/drawable/ic_launcher_original.jpg`）；自适应图标与旧版图标资源均引用同一原图，未重绘、改色或重新压缩源文件。Android 启动器实际显示效果及安全区仍待 CI APK 和 Android 10 真机验收。
+- 最近一次已验证构建：提交 `ca08a316`（2026-12-10），Preview Build #255 的 Native Build（LibCore）与 APK Build 均成功；Gradle 构建 `BUILD SUCCESSFUL in 2m 55s`，APK artifact 上传成功。
+- 最新 Actions artifact：`APKs`，共 4 个文件，大小 13,188,769 bytes（约 13.19 MB），SHA-256：`51250c6cc60cbe678f9fc044d7d90a0fc95f6c29f18cd35ab6ab21771aef43a5`，Artifact ID：`16405349105`，暂定保留至 2027-03-10。下载入口：[Preview Build #255 APKs](https://github.com/laoliu592-creator/NekoBox-Personal/actions/runs/48545877336/artifacts/16405349105)。CI 成功不等于 Android 10 / Xiaomi MIX 2S 真机验收。
+- 本次构建仍有 Kotlin/Java 弃用 API、协程 opt-in、unchecked 操作等编译警告；后续按具体调用逐项评估，不使用全局屏蔽。
+- 后续待办：检查新图标构建与系统遮罩效果；继续完成分组、路由、设置页细节；清理 Lint/编译警告并评估构建耗时；最终安装到 Android 10 真机验证。

@@ -7,7 +7,9 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.preference.*
+import androidx.activity.addCallback
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import io.nekohasekai.sagernet.Key
 import io.nekohasekai.sagernet.R
@@ -15,10 +17,13 @@ import io.nekohasekai.sagernet.SagerNet
 import io.nekohasekai.sagernet.database.DataStore
 import io.nekohasekai.sagernet.database.preference.EditTextPreferenceModifiers
 import io.nekohasekai.sagernet.ktx.*
-import io.nekohasekai.sagernet.utils.Theme
 import moe.matsuri.nb4a.ui.*
 
 class SettingsPreferenceFragment : PreferenceFragmentCompat() {
+
+    companion object {
+        private const val ARG_SCREEN_KEY = "settings_screen_key"
+    }
 
     private lateinit var isProxyApps: SwitchPreference
 
@@ -29,6 +34,18 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
         super.onViewCreated(view, savedInstanceState)
 
         listView.layoutManager = FixedLinearLayoutManager(listView)
+
+        val horizontalPadding = (12 * resources.displayMetrics.density).toInt()
+        val verticalPadding = (8 * resources.displayMetrics.density).toInt()
+        listView.setPadding(horizontalPadding, verticalPadding, horizontalPadding, verticalPadding)
+        listView.clipToPadding = false
+        listView.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.sora_page_background))
+
+        if (arguments?.getString(ARG_SCREEN_KEY) != null) {
+            requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner) {
+                parentFragmentManager.popBackStack()
+            }
+        }
     }
 
     private val reloadListener = Preference.OnPreferenceChangeListener { _, _ ->
@@ -40,27 +57,16 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
         preferenceManager.preferenceDataStore = DataStore.configurationStore
         DataStore.initGlobal()
         addPreferencesFromResource(R.xml.global_preferences)
-
-        val appTheme = findPreference<ColorPickerPreference>(Key.APP_THEME)!!
-        appTheme.setOnPreferenceChangeListener { _, newTheme ->
-            if (DataStore.serviceState.started) {
-                SagerNet.reloadService()
-            }
-            val theme = Theme.getTheme(newTheme as Int)
-            app.setTheme(theme)
-            requireActivity().apply {
-                setTheme(theme)
-                ActivityCompat.recreate(this)
-            }
-            true
+        preferenceManager.setOnNavigateToScreenListener { preferenceScreen ->
+            val screenKey = preferenceScreen.key ?: return@setOnNavigateToScreenListener
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.settings, SettingsPreferenceFragment().apply {
+                    arguments = Bundle().apply { putString(ARG_SCREEN_KEY, screenKey) }
+                })
+                .addToBackStack(screenKey)
+                .commit()
         }
 
-        val nightTheme = findPreference<SimpleMenuPreference>(Key.NIGHT_THEME)!!
-        nightTheme.setOnPreferenceChangeListener { _, newTheme ->
-            Theme.currentNightMode = (newTheme as String).toInt()
-            Theme.applyNightTheme()
-            true
-        }
         val mixedPort = findPreference<EditTextPreference>(Key.MIXED_PORT)!!
         val serviceMode = findPreference<Preference>(Key.SERVICE_MODE)!!
         val allowAccess = findPreference<Preference>(Key.ALLOW_ACCESS)!!
@@ -141,12 +147,6 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
         val tunImplementation = findPreference<SimpleMenuPreference>(Key.TUN_IMPLEMENTATION)!!
         val resolveDestination = findPreference<SwitchPreference>(Key.RESOLVE_DESTINATION)!!
         val acquireWakeLock = findPreference<SwitchPreference>(Key.ACQUIRE_WAKE_LOCK)!!
-        val enableClashAPI = findPreference<SwitchPreference>(Key.ENABLE_CLASH_API)!!
-        enableClashAPI.setOnPreferenceChangeListener { _, newValue ->
-            (activity as MainActivity?)?.refreshNavMenu(newValue as Boolean)
-            needReload()
-            true
-        }
 
         mixedPort.onPreferenceChangeListener = reloadListener
         appendHttpProxy.onPreferenceChangeListener = reloadListener
@@ -168,6 +168,10 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
         tunImplementation.onPreferenceChangeListener = reloadListener
         acquireWakeLock.onPreferenceChangeListener = reloadListener
         globalCustomConfig.onPreferenceChangeListener = reloadListener
+
+        arguments?.getString(ARG_SCREEN_KEY)?.let { screenKey ->
+            setPreferenceScreen(findPreference<PreferenceScreen>(screenKey)!!)
+        }
     }
 
     override fun onResume() {

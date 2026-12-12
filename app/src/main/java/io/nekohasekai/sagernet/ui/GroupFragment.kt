@@ -47,6 +47,10 @@ class GroupFragment : ToolbarFragment(R.layout.layout_group),
 
         ViewCompat.setOnApplyWindowInsetsListener(view, ListListener)
         toolbar.setTitle(R.string.menu_group)
+        toolbar.setNavigationIcon(R.drawable.ic_navigation_close)
+        toolbar.setNavigationOnClickListener {
+            activity.displayFragmentWithId(R.id.nav_configuration)
+        }
         toolbar.inflateMenu(R.menu.add_group_menu)
         toolbar.setOnMenuItemClickListener(this)
 
@@ -133,7 +137,7 @@ class GroupFragment : ToolbarFragment(R.layout.layout_group),
     private lateinit var selectedGroup: ProxyGroup
 
     private val exportProfiles =
-        registerForActivityResult(ActivityResultContracts.CreateDocument()) { data ->
+        registerForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { data ->
             if (data != null) {
                 runOnDefaultDispatcher {
                     val profiles = SagerDatabase.proxyDao.getByGroup(selectedGroup.id)
@@ -166,7 +170,12 @@ class GroupFragment : ToolbarFragment(R.layout.layout_group),
 
         suspend fun reload() {
             val groups = SagerDatabase.groupDao.allGroups().toMutableList()
-            if (groups.size > 1 && SagerDatabase.proxyDao.countByGroup(groups.find { it.ungrouped }!!.id) == 0L) groups.removeAll { it.ungrouped }
+            val ungroupedGroup = groups.firstOrNull { it.ungrouped }
+            if (groups.size > 1 && ungroupedGroup != null &&
+                SagerDatabase.proxyDao.countByGroup(ungroupedGroup.id) == 0L
+            ) {
+                groups.removeAll { it.ungrouped }
+            }
             groupList.clear()
             groupList.addAll(groups)
             groupListView.post {
@@ -381,7 +390,9 @@ class GroupFragment : ToolbarFragment(R.layout.layout_group),
         fun bind(group: ProxyGroup) {
             proxyGroup = group
 
-            itemView.setOnClickListener { }
+            itemView.setOnClickListener {
+                optionsButton.performClick()
+            }
 
             editButton.isGone = proxyGroup.ungrouped
             updateButton.isInvisible = proxyGroup.type != GroupType.SUBSCRIPTION
@@ -527,12 +538,17 @@ class GroupFragment : ToolbarFragment(R.layout.layout_group),
                             groupStatus.text = if (size == 0L) {
                                 getString(R.string.group_status_empty_subscription)
                             } else {
-                                val date = Date(group.subscription!!.lastUpdated * 1000L)
-                                getString(
-                                    R.string.group_status_proxies_subscription,
-                                    size,
-                                    "${date.month + 1} - ${date.date}"
-                                )
+                                val lastUpdated = group.subscription?.lastUpdated
+                                if (lastUpdated == null || lastUpdated <= 0L) {
+                                    getString(R.string.group_status_proxies, size)
+                                } else {
+                                    val date = Date(lastUpdated * 1000L)
+                                    getString(
+                                        R.string.group_status_proxies_subscription,
+                                        size,
+                                        "${date.month + 1} - ${date.date}"
+                                    )
+                                }
                             }
 
                         }
