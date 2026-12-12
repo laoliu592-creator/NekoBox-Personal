@@ -87,7 +87,7 @@ class HomeFragment : ToolbarFragment(R.layout.layout_home) {
             requireContext(),
             if (connected) R.color.sora_mint_500 else R.color.sora_text_secondary
         )
-        connectGlow.visibility = if (connected) View.VISIBLE else View.INVISIBLE
+        connectGlow.background?.alpha = if (connected) 255 else 90
         connectButton.cardElevation = if (connected) 10f * resources.displayMetrics.density else 4f * resources.displayMetrics.density
         connectButton.strokeWidth = if (connected) {
             (2f * resources.displayMetrics.density).toInt()
