@@ -346,7 +346,7 @@ class ConfigurationFragment @JvmOverloads constructor(
     override fun onMenuItemClick(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.action_manage_groups -> {
-                (requireActivity() as MainActivity).displayFragment(GroupFragment())
+                (requireActivity() as MainActivity).displayGroupManagement()
             }
 
             R.id.action_scan_qr_code -> {
