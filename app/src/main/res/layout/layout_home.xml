@@ -19,8 +19,15 @@
         android:gravity="center_horizontal"
         android:orientation="vertical">
 
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/home_connect"
+        <FrameLayout
+            android:id="@+id/home_connect_glow"
+            android:layout_width="144dp"
+            android:layout_height="144dp"
+            android:background="@drawable/bg_home_connect_glow">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/home_connect"
+                android:layout_gravity="center"
             android:layout_width="112dp"
             android:layout_height="112dp"
             android:clickable="true"
@@ -40,7 +47,8 @@
                 android:contentDescription="@string/app_name"
                 android:src="@drawable/ic_baseline_vpn_key_24"
                 app:tint="@color/sora_text_secondary" />
-        </com.google.android.material.card.MaterialCardView>
+            </com.google.android.material.card.MaterialCardView>
+        </FrameLayout>
 
         <TextView
             android:id="@+id/home_status"
