@@ -47,6 +47,10 @@ class GroupFragment : ToolbarFragment(R.layout.layout_group),
 
         ViewCompat.setOnApplyWindowInsetsListener(view, ListListener)
         toolbar.setTitle(R.string.menu_group)
+        toolbar.setNavigationIcon(R.drawable.ic_navigation_close)
+        toolbar.setNavigationOnClickListener {
+            activity.displayFragmentWithId(R.id.nav_configuration)
+        }
         toolbar.inflateMenu(R.menu.add_group_menu)
         toolbar.setOnMenuItemClickListener(this)
 
