@@ -95,7 +95,7 @@
             app:itemTextColor="@color/main_bottom_navigation_tint"
             app:labelVisibilityMode="labeled"
             app:itemHorizontalTranslationEnabled="false"
-            app:menu="@menu/main_bottom_nav" />
+            app:menu="@menu/main_bottom_menu" />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
