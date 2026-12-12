@@ -63,10 +63,10 @@ class MainActivity : ThemedActivity(),
             displayFragmentWithId(R.id.nav_home)
         }
         onBackPressedDispatcher.addCallback {
-            if (supportFragmentManager.findFragmentById(R.id.fragment_holder) is HomeFragment) {
-                moveTaskToBack(true)
-            } else {
-                displayFragmentWithId(R.id.nav_home)
+            when (supportFragmentManager.findFragmentById(R.id.fragment_holder)) {
+                is HomeFragment -> moveTaskToBack(true)
+                is GroupFragment -> displayFragmentWithId(R.id.nav_configuration)
+                else -> displayFragmentWithId(R.id.nav_home)
             }
         }
 
@@ -155,7 +155,7 @@ class MainActivity : ThemedActivity(),
 
         onMainDispatcher {
 
-            displayFragmentWithId(R.id.nav_group)
+            displayGroupManagement()
 
             MaterialAlertDialogBuilder(this@MainActivity).setTitle(R.string.subscription_import)
                 .setMessage(getString(R.string.subscription_import_message, name))
@@ -275,6 +275,12 @@ class MainActivity : ThemedActivity(),
             .commitAllowingStateLoss()
     }
 
+    fun displayGroupManagement() {
+        binding.stats.visibility = android.view.View.GONE
+        binding.bottomNavigation.menu.findItem(R.id.nav_configuration)?.isChecked = true
+        displayFragment(GroupFragment())
+    }
+
     fun displayFragmentWithId(@IdRes id: Int): Boolean {
         binding.stats.visibility = if (id == R.id.nav_home) android.view.View.VISIBLE else android.view.View.GONE
         when (id) {
@@ -283,7 +289,6 @@ class MainActivity : ThemedActivity(),
                 displayFragment(ConfigurationFragment())
             }
 
-            R.id.nav_group -> displayFragment(GroupFragment())
             R.id.nav_route -> displayFragment(RouteFragment())
             R.id.nav_settings -> displayFragment(SettingsFragment())
             else -> return false
