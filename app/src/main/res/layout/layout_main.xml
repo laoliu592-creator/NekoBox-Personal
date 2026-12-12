@@ -85,11 +85,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
-            android:background="@color/shadowsocks_blue_700"
-            android:elevation="0dp"
+            android:background="@drawable/bg_bottom_navigation_pill"
+            android:elevation="8dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="10dp"
+            android:minHeight="76dp"
             app:itemIconTint="@color/main_bottom_navigation_tint"
             app:itemTextColor="@color/main_bottom_navigation_tint"
             app:labelVisibilityMode="labeled"
+            app:itemHorizontalTranslationEnabled="false"
             app:menu="@menu/main_bottom_nav" />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
